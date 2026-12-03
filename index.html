@@ -321,8 +321,22 @@
     .faq { background: var(--ivory); }
     .proof .card { border-color: rgba(221,217,206,0.7); }
     /* ── Formulario previo al vídeo ── */
-    .frame.is-locked .video { display: none; }
-    .frame:not(.is-locked) .gate { display: none; }
+    /* formulario emergente al entrar; el vídeo siempre a la vista */
+    .gate-wrap { position: fixed; inset: 0; z-index: 200; display: flex; padding: 24px; overflow-y: auto; background: rgba(20,26,8,0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .gate-wrap[hidden] { display: none; }
+    .gate-wrap .gate { margin: auto; width: 100%; max-width: 780px; }
+    body.gate-open { overflow: hidden; }
+    .gate__later { display: block; margin: 14px auto 0; padding: 6px 10px; font: inherit; font-size: 13px; color: var(--gray-mid); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+    .vsl-go { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 16px; width: 100%; padding: 0 0 9%; border: 0; cursor: pointer; font: inherit; background: linear-gradient(180deg, rgba(20,26,8,0) 45%, rgba(20,26,8,0.5) 100%); }
+    .vsl-go small { font-family: var(--font-display); font-style: italic; font-size: 20px; color: rgba(255,255,255,0.9); text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
+    .vsl-go:hover .play { transform: scale(1.05); }
+    .vsl-go .play { transition: transform 0.3s var(--ease); }
+    .frame:not(.is-locked) .vsl-go { display: none; }
+    /* el vídeo, protagonista: más ancho y más arriba */
+    .stage .container { max-width: 1280px; }
+    .frame { max-width: 1160px; }
+    .lead-band { background: var(--olive-dark); padding-top: 30px; }
+    .open .lead--after { margin: 0 auto; color: rgba(255,255,255,0.82); }
     .gate { position: relative; background: var(--white); border-radius: 22px; padding: 44px 48px; box-shadow: 0 50px 100px -30px rgba(20,26,8,0.7), 0 0 0 1px rgba(168,135,42,0.25); text-align: center; }
     .gate__tag { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
     .gate__title { margin-top: 10px; font-family: var(--font-display); font-weight: 600; font-size: clamp(26px, 3vw, 34px); line-height: 1.1; letter-spacing: -0.015em; color: var(--olive-dark); }
@@ -338,6 +352,8 @@
     .gate .btn { margin-top: 24px; }
     @media (max-width: 640px) {
       .gate { padding: 30px 20px; border-radius: 18px; }
+      .gate-wrap { padding: 12px; }
+      .vsl-go small { font-size: 16px; }
       .gate__grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -356,16 +372,29 @@
     <div class="container">
       <p class="tag">Planificación financiera para gente que empieza</p>
       <h1><span>Ordena tu dinero en 4 bloques</span><em>y deja de improvisar con tu sueldo</em></h1>
-      <p class="lead">Mira el vídeo completo. Te explico el método que uso con mis clientes y cómo saber qué te toca hacer primero.</p>
     </div>
 
     <div class="stage">
       <div class="container">
         <div class="frame is-locked">
-          <!-- Formulario previo al vídeo. Envía a la pestaña «Entradas web» de la hoja del test (Apps Script, campo «hoja»). -->
-          <form class="gate" id="gate" novalidate>
+          <div class="video">
+            <video controls playsinline preload="metadata" poster="vsl-poster.jpg?v=3" title="Vídeo: ordena tu dinero en 4 bloques"><source src="vsl.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video>
+            <!-- Mientras no se ha rellenado el formulario: portada con play que abre el formulario -->
+            <button class="vsl-go" id="vsl-go" type="button" aria-label="Ver el vídeo"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><small>Mira el vídeo completo · 14 min</small></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="lead-band"><div class="container">
+      <p class="lead lead--after">Te explico el método que uso con mis clientes y cómo saber qué te toca hacer primero.</p>
+    </div></div>
+  </section>
+
+  <!-- Formulario previo al vídeo: se abre al entrar en la web. Envía a la pestaña «Entradas web» de la hoja del test (Apps Script, campo «hoja»). -->
+  <div class="gate-wrap" id="gate-wrap" hidden>
+          <form class="gate" id="gate" novalidate role="dialog" aria-modal="true" aria-labelledby="gate-title">
             <p class="gate__tag">Antes de empezar</p>
-            <h2 class="gate__title">Déjame tus datos <em>y mira el vídeo</em></h2>
+            <h2 class="gate__title" id="gate-title">Déjame tus datos <em>y mira el vídeo</em></h2>
             <div class="gate__grid">
               <label>Nombre<input type="text" name="nombre" autocomplete="name" required></label>
               <label>Email<input type="email" name="email" autocomplete="email" required></label>
@@ -376,14 +405,9 @@
             <label class="gate__ok"><input type="checkbox" name="acepto" required><span>Acepto que Jorge Hernán-Gómez Rodríguez guarde estos datos para darme acceso al vídeo y contactarme sobre la planificación financiera. Puedo pedir que los borre o corrija cuando quiera <a href="https://wa.me/34699756225" target="_blank" rel="noopener">escribiéndole por WhatsApp</a>.</span></label>
             <p class="gate__err" id="gate-err" hidden>Revisa los campos: faltan datos o alguno no es válido.</p>
             <button class="btn btn--gold" type="submit">Ver el vídeo</button>
+            <button class="gate__later" id="gate-later" type="button">Ahora no, ver la web</button>
           </form>
-          <div class="video">
-            <video controls playsinline preload="metadata" poster="vsl-poster.jpg?v=3" title="Vídeo: ordena tu dinero en 4 bloques"><source src="vsl.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  </div>
 
   <!-- 2 · BOTÓN BAJO EL VÍDEO -->
   <section class="band">
@@ -491,10 +515,17 @@
               </div>
             </article>
             <article class="card">
-              <button class="ph-img ph-img--res ph-img--meet has-img" type="button" aria-label="Ver la reunión en grande" data-full="construyendo/seguimiento.jpg"><img src="construyendo/seguimiento.jpg" alt="Reunión de seguimiento por videollamada con Jaime" loading="lazy"></button>
+              <button class="ph-img ph-img--res ph-img--meet has-img" type="button" aria-label="Ver la reunión en grande" data-full="construyendo/seguimiento.jpg?v=2"><img src="construyendo/seguimiento.jpg?v=2" alt="Reunión de seguimiento por videollamada con Jaime" loading="lazy"></button>
               <div class="card__body">
                 <p class="card__build">Reunión de seguimiento: revisamos juntos cómo va su plan y si algo ha cambiado desde la última vez.</p>
                 <div class="who"><div class="who__av who__av--ini">J</div><div><b>Jaime</b><span>Seguimiento de su plan</span></div></div>
+              </div>
+            </article>
+            <article class="card">
+              <button class="ph-img ph-img--res ph-img--meet has-img" type="button" aria-label="Ver la reunión en grande" data-full="construyendo/rentas.jpg"><img src="construyendo/rentas.jpg" alt="Reunión por videollamada con Sarai, planificando el bloque de rentas de su plan financiero" loading="lazy"></button>
+              <div class="card__body">
+                <p class="card__build">Bloque 4: diseñar de dónde pueden venir sus ingresos sin trabajar y qué necesita antes: colchón, deudas y objetivos en orden.</p>
+                <div class="who"><div class="who__av who__av--ini">S</div><div><b>Sarai</b><span>Construir sus rentas</span></div></div>
               </div>
             </article>
           </div>
@@ -601,13 +632,23 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-    // formulario previo al vídeo: se pide una vez por navegador
+    // formulario previo al vídeo: se abre al entrar y se pide una vez por navegador
     (function () {
       var REGISTRO_URL = 'https://script.google.com/macros/s/AKfycbwRbb1Bv_cMg1B4DfebI0FZrALj8X1w7AoNAevL3oK_Ayp_ScxTQOgYT9p7Mgs0QrCQ_Q/exec';
       var KEY = 'jhg-vsl-ok', frame = document.querySelector('.frame'), f = document.getElementById('gate'), err = document.getElementById('gate-err');
-      if (!frame || !f) return;
+      var wrap = document.getElementById('gate-wrap'), go = document.getElementById('vsl-go'), later = document.getElementById('gate-later');
+      if (!frame || !f || !wrap) return;
+      var vid = frame.querySelector('video');
       var ok = false; try { ok = localStorage.getItem(KEY) === '1'; } catch (e) {}
-      if (ok) { frame.classList.remove('is-locked'); return; }
+      function abrir() { wrap.hidden = false; document.body.classList.add('gate-open'); setTimeout(function () { try { f.nombre.focus({ preventScroll: true }); } catch (e) {} }, 60); }
+      function cerrar() { wrap.hidden = true; document.body.classList.remove('gate-open'); }
+      if (ok) { frame.classList.remove('is-locked'); if (go) go.remove(); return; }
+      if (vid) vid.removeAttribute('controls');
+      if (go) go.addEventListener('click', abrir);
+      if (later) later.addEventListener('click', cerrar);
+      wrap.addEventListener('click', function (e) { if (e.target === wrap) cerrar(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !wrap.hidden) cerrar(); });
+      abrir();
       function origen() { try { var p = new URLSearchParams(location.search); return p.get('utm_source') || p.get('src') || (document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : 'Directo'); } catch (e) { return 'Directo'; } }
       f.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -622,8 +663,9 @@
         var fila = { 'Nombre': f.nombre.value.trim(), 'Email': f.email.value.trim(), 'Teléfono': f.telefono.value.trim(), 'Instagram': ig, 'Origen': origen(), 'Dispositivo': matchMedia('(pointer: coarse)').matches ? 'Móvil' : 'Ordenador' };
         try { fetch(REGISTRO_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ hoja: 'Entradas web', fila: fila }) }).catch(function () {}); } catch (e2) {}
         try { localStorage.setItem(KEY, '1'); } catch (e3) {}
-        frame.classList.remove('is-locked');
-        var v = frame.querySelector('video'); if (v) { v.play().catch(function () {}); }
+        cerrar();
+        frame.classList.remove('is-locked'); if (go) go.remove();
+        if (vid) { vid.controls = true; frame.scrollIntoView({ behavior: 'smooth', block: 'center' }); vid.play().catch(function () {}); }
       });
     })();
     // carruseles de testimonios
