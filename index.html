@@ -410,17 +410,16 @@
               <label>Teléfono<input type="tel" name="telefono" autocomplete="tel" inputmode="tel" required></label>
               <label>Instagram<input type="text" name="instagram" placeholder="@tuusuario" autocapitalize="off" required></label>
             </div>
-            <!-- Textos de Legal (Legal/borradores/aviso-formulario-landing.md, 3 dic. 2026), copiados tal cual. Cuando exista la política de privacidad, «Más información» pasa a ser su enlace y el desplegable se quita. -->
+            <!-- Textos de Legal (Legal/borradores/aviso-formulario-landing.md, 3 dic. 2026), cambiados por Jorge el 4 dic. 2026 (6 meses, casilla de comunidad, sin «Por qué puedo», «Quién más los ve: nadie»). Cuando exista la política de privacidad, «Más información» pasa a ser su enlace y el desplegable se quita. -->
             <label class="gate__ok"><input type="checkbox" name="acepto" required><span>Acepto que Jorge Hernán-Gómez Rodríguez guarde estos datos para darme acceso al vídeo.</span></label>
-            <label class="gate__ok gate__ok--2"><input type="checkbox" name="contacto"><span>Y acepto que me contacte por WhatsApp, teléfono o email para hablar de la planificación financiera.</span></label>
-            <p class="gate__note">Tus datos se guardan en una hoja de Google durante 12 meses como máximo desde nuestro último contacto. Puedes retirar tu permiso y pedir que los borre o corrija cuando quieras <a href="https://wa.me/34699756225" target="_blank" rel="noopener">escribiéndome por WhatsApp</a>.</p>
+            <label class="gate__ok gate__ok--2"><input type="checkbox" name="comunidad"><span>Quiero entrar en la comunidad de WhatsApp para estar al día de todo.</span></label>
+            <p class="gate__note">Tus datos se guardan en una base de datos privada durante 6 meses como máximo desde nuestro último contacto. Puedes retirar tu permiso y pedir que los borre o corrija cuando quieras <a href="https://wa.me/34699756225" target="_blank" rel="noopener">escribiéndome por WhatsApp</a>.</p>
             <details class="gate__info">
               <summary>Más información</summary>
               <p><b>Quién trata tus datos:</b> Jorge Hernán-Gómez Rodríguez. Contacto: WhatsApp +34 699 756 225.</p>
-              <p><b>Para qué:</b> darte acceso al vídeo y, solo si marcas la segunda casilla, contactarte sobre el servicio de planificación financiera.</p>
-              <p><b>Por qué puedo:</b> porque lo aceptas. Puedes retirar tu permiso cuando quieras; lo hecho antes sigue siendo válido.</p>
-              <p><b>Quién más los ve:</b> Google, que guarda la hoja por cuenta mía y puede tratar los datos fuera de la Unión Europea, con las garantías del Marco de Privacidad de Datos UE-EE. UU. No se los doy a nadie más.</p>
-              <p><b>Cuánto tiempo:</b> hasta que me pidas borrarlos y, como máximo, 12 meses desde nuestro último contacto.</p>
+              <p><b>Para qué:</b> darte acceso al vídeo y, solo si marcas la segunda casilla, añadirte a la comunidad de WhatsApp. No te contactaré para nada más.</p>
+              <p><b>Quién más los ve:</b> nadie. Se guardan en privado, de acuerdo con la legislación europea aplicable.</p>
+              <p><b>Cuánto tiempo:</b> hasta que me pidas borrarlos y, como máximo, 6 meses desde nuestro último contacto.</p>
               <p><b>Tus derechos:</b> puedes pedirme ver, corregir, borrar o llevarte tus datos, oponerte a que los use o pedir que deje de usarlos un tiempo, escribiéndome por WhatsApp. Si crees que no lo hago bien, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>).</p>
             </details>
             <p class="gate__err" id="gate-err" hidden>Revisa los campos: faltan datos o alguno no es válido.</p>
@@ -543,7 +542,7 @@
               </div>
             </article>
             <article class="card">
-              <button class="ph-img ph-img--res ph-img--meet has-img" type="button" aria-label="Ver la reunión en grande" data-full="construyendo/rentas.jpg"><img src="construyendo/rentas.jpg" alt="Reunión por videollamada con Sarai, valorando opciones de inversión alternativa para el bloque 4" loading="lazy"></button>
+              <button class="ph-img ph-img--res ph-img--meet has-img" type="button" aria-label="Ver la reunión en grande" data-full="construyendo/rentas.jpg?v=2"><img src="construyendo/rentas.jpg?v=2" alt="Reunión por videollamada con Sarai, valorando opciones de inversión alternativa para el bloque 4" loading="lazy"></button>
               <div class="card__body">
                 <p class="card__build">Valorando opciones de inversión alternativa para el bloque 4.</p>
                 <div class="who"><div class="who__av who__av--ini">S</div><div><b>Sarai</b><span>Construir sus rentas</span></div></div>
@@ -681,7 +680,7 @@
         });
         err.hidden = !bad; if (bad) return;
         var ig = f.instagram.value.trim().replace(/^@?/, '@');
-        var fila = { 'Nombre': f.nombre.value.trim(), 'Email': f.email.value.trim(), 'Teléfono': f.telefono.value.trim(), 'Instagram': ig, 'Acepta contacto': f.contacto.checked ? 'Sí' : 'No', 'Origen': origen(), 'Dispositivo': matchMedia('(pointer: coarse)').matches ? 'Móvil' : 'Ordenador' };
+        var fila = { 'Nombre': f.nombre.value.trim(), 'Email': f.email.value.trim(), 'Teléfono': f.telefono.value.trim(), 'Instagram': ig, 'Quiere comunidad': f.comunidad.checked ? 'Sí' : 'No', 'Origen': origen(), 'Dispositivo': matchMedia('(pointer: coarse)').matches ? 'Móvil' : 'Ordenador' };
         try { fetch(REGISTRO_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ hoja: 'Entradas web', fila: fila }) }).catch(function () {}); } catch (e2) {}
         try { localStorage.setItem(KEY, '1'); } catch (e3) {}
         cerrar();
