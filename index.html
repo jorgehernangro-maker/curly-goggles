@@ -330,7 +330,6 @@
     .gate .btn--wa { margin-top: 10px; color: #fff; background: #1F8F4E; }
     .gate .btn--wa:hover { background: #18773F; }
     .gate .btn--wa svg { width: 20px; height: 20px; flex: none; }
-    .gate__later { display: block; margin: 14px auto 0; padding: 6px 10px; font: inherit; font-size: 13px; color: var(--gray-mid); background: none; border: 0; text-decoration: underline; cursor: pointer; }
     .vsl-go { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 16px; width: 100%; padding: 0 0 9%; border: 0; cursor: pointer; font: inherit; background: linear-gradient(180deg, rgba(20,26,8,0) 45%, rgba(20,26,8,0.5) 100%); }
     .vsl-go small { font-family: var(--font-display); font-style: italic; font-size: 20px; color: rgba(255,255,255,0.9); text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
     .vsl-go:hover .play { transform: scale(1.05); }
@@ -428,7 +427,6 @@
             <button class="btn btn--gold" type="submit">Ver el vídeo</button>
             <p class="gate__or">¿Prefieres hablar conmigo directamente?</p>
             <a class="btn btn--wa" id="gate-wa" href="https://wa.me/34699756225?text=Hola%20Jorge%2C%20soy%20%40tuusuario%2C%20quiero%20saber%20c%C3%B3mo%20puedo%20organizar%20mejor%20mis%20finanzas." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.5 3.9 1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>Escríbeme por WhatsApp</a>
-            <button class="gate__later" id="gate-later" type="button">Ahora no, ver la web</button>
           </form>
   </div>
 
@@ -538,7 +536,7 @@
               </div>
             </article>
             <article class="card">
-              <button class="ph-img ph-img--res ph-img--meet has-img" type="button" aria-label="Ver la reunión en grande" data-full="construyendo/seguimiento.jpg?v=4"><img src="construyendo/seguimiento.jpg?v=4" alt="Reunión de seguimiento por videollamada con Jaime" loading="lazy"></button>
+              <button class="ph-img ph-img--res ph-img--meet has-img" type="button" aria-label="Ver la reunión en grande" data-full="construyendo/seguimiento.jpg?v=5"><img src="construyendo/seguimiento.jpg?v=5" alt="Reunión de seguimiento por videollamada con Jaime" loading="lazy"></button>
               <div class="card__body">
                 <p class="card__build">Reunión de seguimiento: revisamos juntos cómo va su plan y si algo ha cambiado desde la última vez.</p>
                 <div class="who"><div class="who__av who__av--ini">J</div><div><b>Jaime</b><span>Seguimiento de su plan</span></div></div>
@@ -659,7 +657,7 @@
     (function () {
       var REGISTRO_URL = 'https://script.google.com/macros/s/AKfycbwRbb1Bv_cMg1B4DfebI0FZrALj8X1w7AoNAevL3oK_Ayp_ScxTQOgYT9p7Mgs0QrCQ_Q/exec';
       var KEY = 'jhg-vsl-ok', frame = document.querySelector('.frame'), f = document.getElementById('gate'), err = document.getElementById('gate-err');
-      var wrap = document.getElementById('gate-wrap'), go = document.getElementById('vsl-go'), later = document.getElementById('gate-later');
+      var wrap = document.getElementById('gate-wrap'), go = document.getElementById('vsl-go');
       if (!frame || !f || !wrap) return;
       var vid = frame.querySelector('video');
       var ok = false; try { ok = localStorage.getItem(KEY) === '1'; } catch (e) {}
@@ -668,12 +666,9 @@
       if (ok) { frame.classList.remove('is-locked'); if (go) go.remove(); return; }
       if (vid) vid.removeAttribute('controls');
       if (go) go.addEventListener('click', abrir);
-      if (later) later.addEventListener('click', cerrar);
       var wa = document.getElementById('gate-wa');
       function waTexto() { var u = f.instagram.value.trim().replace(/^@+/, '') || 'tuusuario'; return 'https://wa.me/34699756225?text=' + encodeURIComponent('Hola Jorge, soy @' + u + ', quiero saber cómo puedo organizar mejor mis finanzas.'); }
       if (wa) { f.instagram.addEventListener('input', function () { wa.href = waTexto(); }); wa.addEventListener('click', function () { wa.href = waTexto(); }); }
-      wrap.addEventListener('click', function (e) { if (e.target === wrap) cerrar(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !wrap.hidden) cerrar(); });
       abrir();
       function origen() { try { var p = new URLSearchParams(location.search); return p.get('utm_source') || p.get('src') || (document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : 'Directo'); } catch (e) { return 'Directo'; } }
       f.addEventListener('submit', function (e) {
