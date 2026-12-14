@@ -860,7 +860,7 @@ function gate() {
       <div class="ig-field"><span aria-hidden="true">@</span><input id="gate-name" name="ig" type="text" maxlength="60" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="tu.usuario" value="${esc(PREFILL)}" aria-describedby="gate-err"></div>
       <p class="gate-err" id="gate-err" role="alert" hidden>Escribe tu usuario de Instagram para seguir.</p>
       <button class="btn block" type="submit">Empezar el test</button>
-      <p class="gate-note">Guardo tu usuario y tus respuestas para poder ayudarte si me escribes. Solo los uso para ayudarte si me escribes. Se guardan en una base de datos privada.${priv}</p>
+      <p class="gate-note">Guardo tu usuario y tus respuestas solo para poder ayudarte si me escribes. Se cifran en tu navegador y solo yo puedo leerlos: Google los guarda de paso sin poder abrirlos hasta que los recojo (sí registra la IP y la hora del envío, y puede tratarlas en EE. UU., que cuenta con una decisión de la Comisión Europea que reconoce sus garantías). Los guardo en mi ordenador 6 meses como máximo desde nuestro último contacto.${priv}</p>
       <button class="link" type="button" data-go="1">Volver a los bloques</button>
     </form>
   </div>`;
@@ -1083,6 +1083,23 @@ async function downloadPdf(btn) {
   }
 }
 
+/* ── cifrado (14 dic. 2026; Jorge: «ciframos»): las respuestas se cifran en el navegador con la clave pública de Jorge,
+   la misma que la landing del VSL. Google solo guarda un paquete que no puede leer y no sabe de qué formulario viene. */
+// La clave privada solo está en el ordenador de Jorge (fuera del repo). Si no se puede cifrar, no se envía nada.
+var CLAVE_PUBLICA = {"kty":"RSA","alg":"RSA-OAEP-256","e":"AQAB","n":"vg4J3cUXvaOILKOxprowGtC1DB0WZ3V19BlpBN3VOpBY6KFW67X-WFdg_PRjDRj-diE46hbklKq5lTpU3jeFWS9dLXEejYT1f05-2Uy5PnrdP9_-BYLd-Cstawjp8g9aooe28gxFTbeIb8N3JxRkD70o4BM-lrCbXxzCvIuRlqfr2Luk9aYAYMwY4opLza69iU09WHtrSD6qz7-l92RmCnFxB2I7rERAyodw5r9P80wozNals7vIVRKiDw7Quwp1KhG-vewHRMTNl1xsAukCqCQm4Rt5jqIqgux3nszAeP6eveljQtDXhEk3168hOjByOuVZjnHwUEhcpHeiTX4uAePG1W8xt6hCuzkrn9U4To3CtIXerMyJ7wuY2HdLNDr8G5dZ1jQW7IFYeeK0jUsxQQeAVxeLiZqvKFk2CCRaWQu3SmcrGXl2ScDG52cdvzqGhR75YNJwImIa0RuvrK8ZLq_zlEXdA5GBMEgr8mdl82XubxWq5qA6ap2xUuhcAhsG5WYBPmypYTQJHC7IusrykLU8ZSduJMpFvM2v450WkvrfptjxN8H3gJNDjHwPinfCIqDLHMug3r_l3op2ZUyxO4BK5DcyUnBRTDmpYRIP451wzBRW2MlDYGINK4BWy5UJCyoZaLRpWOlpafIma3NxCUxq3oMv-dSqc5KNXap90HU"};
+function b64(buf) { var s = '', b = new Uint8Array(buf); for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); }
+function cifrar(datos) {
+  var c = window.crypto && crypto.subtle;
+  if (!c) return Promise.reject(new Error('sin cifrado'));
+  var iv = crypto.getRandomValues(new Uint8Array(12)), clave, ct;
+  return c.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt']).then(function (k) {
+    clave = k; return c.encrypt({ name: 'AES-GCM', iv: iv }, k, new TextEncoder().encode(JSON.stringify(datos)));
+  }).then(function (x) { ct = x; return c.exportKey('raw', clave);
+  }).then(function (raw) {
+    return c.importKey('jwk', CLAVE_PUBLICA, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt']).then(function (pk) { return c.encrypt({ name: 'RSA-OAEP' }, pk, raw); });
+  }).then(function (k) { return { v: 1, k: b64(k), iv: b64(iv), c: b64(ct) }; });
+}
+
 /* ── registro de respuestas (Google Sheets vía Apps Script) ── */
 const COLS = { gasto: 'Sabe lo que gasta', ahorro: 'Cómo ahorra', meses: 'Meses de colchón', reserva: 'Dónde está el colchón', aporte: 'Aporta a jubilación', cifra: 'Sabe cuánto necesita', inv: 'Tiene inversiones', seguro: 'Cartera idónea', rentas: 'Tiene rentas' };
 const ST_TXT = { done: 'Completo', next: 'Estás aquí', 'next half': 'Estás aquí (a medias)', ahead: 'Sin base', 'ahead half': 'Sin base (a medias)', todo: 'Sin empezar' };
@@ -1092,6 +1109,8 @@ function registro() {
   if (S.sent === key) return; // ya enviado: no se duplica al recargar
   const d = diagnose(S.a), st = resultParts(d);
   const fila = {
+    'Formulario': 'test',   // solo lo lee el recolector del PC de Jorge, dentro del paquete cifrado
+    'Fecha': new Date().toISOString(),
     'Nombre / IG': nm() || '(sin nombre)',
     'Bloque': `${d.cur} · ${BLOCKS[d.cur].name}`,
     'Situación': d.level === 4 ? 'Los 4 completos' : d.prog[d.cur] === 'half' ? 'A medias' : 'Sin empezar',
@@ -1102,10 +1121,9 @@ function registro() {
   for (const Q of QUESTIONS) { const o = Q.o.find((x) => x[0] === S.a[Q.id]); fila[COLS[Q.id]] = o ? o[1] : '—'; }
   fila['Origen'] = S.orig || 'Directo';
   fila['Dispositivo'] = matchMedia('(pointer: coarse)').matches ? 'Móvil' : 'Ordenador';
-  try {
-    fetch(REGISTRO_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fila }) }).catch(() => {});
-    S.sent = key;
-  } catch (e) {}
+  // mismo envío que la landing del VSL: Google solo recibe el paquete cifrado; si no se puede cifrar, no se envía nada
+  S.sent = key;
+  cifrar(fila).then((paquete) => fetch(REGISTRO_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ tipo: 'entrada-cifrada', paquete }) })).catch(() => {});
 }
 
 /* ── render y eventos ── */
