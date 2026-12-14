@@ -322,15 +322,16 @@
     .proof .card { border-color: rgba(221,217,206,0.7); }
     /* ── Formulario encima del vídeo: a los 60 s de reproducción real el vídeo se corta (Jorge, 14 dic. 2026) ── */
     /* la web entera se ve libre; solo el vídeo, pasado el minuto, pide los datos */
-    .vgate { position: absolute; inset: 0; z-index: 3; display: flex; padding: 14px; overflow-y: auto; overscroll-behavior: contain;
+    .vgate { position: absolute; inset: 0; z-index: 3; display: flex; padding: 10px; overflow-y: auto; overscroll-behavior: contain;
       background: rgba(20,26,8,0.9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
     .vgate[hidden] { display: none; }
-    .vgate .gate { margin: auto; width: 100%; max-width: 760px; padding: 20px 36px 22px; }
+    .vgate .gate { margin: auto; width: 100%; max-width: 760px; padding: 18px 36px 18px; }
+    .vgate .gate__title { margin-top: 0; }
     .vgate .gate__grid { margin-top: 14px; gap: 10px 20px; }
     .vgate .gate__grid input { padding: 10px 14px; }
     .vgate .gate__ok { margin-top: 14px; }
     .vgate .gate__ok--2 { margin-top: 8px; }
-    .vgate .gate .btn { border: 0; cursor: pointer; margin-top: 14px; padding-top: 14px; padding-bottom: 14px; }
+    .vgate .gate .btn { border: 0; cursor: pointer; margin-top: 14px; padding-top: 13px; padding-bottom: 13px; }
     .vgate .gate__or { margin-top: 10px; }
     .vgate.is-in { animation: vgate-fade 0.5s var(--ease) both; }
     .vgate.is-in .gate { animation: gate-in 0.6s 0.1s var(--ease) both; }
@@ -345,6 +346,8 @@
     .gate__or { margin: 18px auto 0; font-size: 13px; color: var(--gray-mid); }
     .gate .btn--wa { margin-top: 10px; color: #fff; background: #1F8F4E; }
     .gate .btn--wa:hover { background: #18773F; }
+    .vgate .gate .btn--skip { display: flex; width: fit-content; margin: 10px auto 0; color: var(--olive-dark); background: transparent; border: 1.5px solid var(--olive-dark); }
+    .vgate .gate .btn--skip:hover { background: rgba(44,58,22,0.07); }
     .gate .btn--wa svg { width: 20px; height: 20px; flex: none; }
     .vsl-go { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 16px; width: 100%; padding: 0 0 9%; border: 0; cursor: pointer; font: inherit; background: linear-gradient(180deg, rgba(20,26,8,0) 45%, rgba(20,26,8,0.5) 100%); }
     .vsl-go small { font-family: var(--font-display); font-style: italic; font-size: 20px; color: rgba(255,255,255,0.9); text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
@@ -380,6 +383,7 @@
       .vsl-go small { font-size: 16px; }
       .gate__grid { grid-template-columns: 1fr; }
       .vgate .gate { padding: 24px 18px 26px; }
+      .vgate .gate .btn--skip { width: 100%; }
     }
     /* móvil y tableta: el recuadro del vídeo es pequeño para el formulario; al cortar, el recuadro crece y el formulario ocupa su sitio */
     @media (max-width: 900px) {
@@ -412,12 +416,11 @@
             <video controls playsinline preload="metadata" poster="vsl-poster.jpg?v=3" title="Vídeo: ordena tu dinero en 4 bloques"><source src="vsl.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video>
             <!-- Portada con play: al pulsar se quita y empieza el vídeo (sin pedir datos antes) -->
             <button class="vsl-go" id="vsl-go" type="button" aria-label="Ver el vídeo"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><small>Mira el vídeo completo · 14 min</small></button>
-            <!-- Formulario encima del vídeo: sale cuando el vídeo lleva 60 s reproducidos de verdad; el vídeo se corta y sigue al enviar (Jorge, 14 dic. 2026).
+            <!-- Formulario encima del vídeo: sale cuando el vídeo lleva 60 s reproducidos de verdad; el vídeo se corta y sigue al enviar o al pulsar «Seguir viendo sin dejar mis datos» (Jorge, 14 dic. 2026).
                  Envía a la pestaña «Entradas web» de la hoja del test (Apps Script, campo «hoja»). -->
             <div class="vgate" id="vgate" hidden>
               <form class="gate" id="gate" novalidate aria-labelledby="gate-title">
-                <p class="gate__tag">Tu caso</p>
-                <h2 class="gate__title" id="gate-title">Déjame tus datos <em>y vemos tu caso</em></h2>
+                <h2 class="gate__title" id="gate-title">Seguir viendo</h2>
                 <div class="gate__grid">
                   <label>Nombre<input type="text" name="nombre" autocomplete="name" required></label>
                   <label>Email<input type="email" name="email" autocomplete="email" required></label>
@@ -438,6 +441,8 @@
                 </details>
                 <p class="gate__err" id="gate-err" hidden>Revisa los campos: faltan datos o alguno no es válido.</p>
                 <button class="btn btn--gold" type="submit">Enviar y seguir viendo</button>
+                <!-- Salida sin datos (revisor de cumplimiento; Jorge, 14 dic. 2026): el vídeo sigue y no se guarda nada en la hoja -->
+                <button class="btn btn--skip" id="gate-skip" type="button">Seguir viendo sin dejar mis datos</button>
                 <p class="gate__or">¿Prefieres hablar conmigo directamente?</p>
                 <a class="btn btn--wa" id="gate-wa" href="https://wa.me/34699756225?text=Hola%20Jorge%2C%20soy%20%40tuusuario%2C%20quiero%20saber%20c%C3%B3mo%20puedo%20organizar%20mejor%20mis%20finanzas." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.5 3.9 1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>Escríbeme por WhatsApp</a>
               </form>
@@ -740,6 +745,18 @@
       ['seeking', 'pause', 'play', 'ended'].forEach(function (ev) { vid.addEventListener(ev, function () { ultT = null; }); });
       // play sin haber rellenado: se vuelve a parar
       vid.addEventListener('play', function () { if (!libre && (abierto || (cortado && vid.currentTime >= NEED))) cortar(); });
+
+      // salida sin datos: el vídeo sigue y en esta visita no se vuelve a cortar; no se envía ni se guarda nada
+      // (si vuelve otro día, como no dejó datos, se le vuelve a cortar en el segundo 60)
+      var skip = document.getElementById('gate-skip');
+      if (skip) skip.addEventListener('click', function () {
+        libre = true; abierto = false;
+        box.classList.remove('is-gated');
+        gate.remove();
+        var r = box.getBoundingClientRect();
+        if (r.top < 0) box.scrollIntoView({ block: 'center' });
+        vid.play().catch(function () {});
+      });
 
       var wa = document.getElementById('gate-wa');
       function waTexto() { var u = f.instagram.value.trim().replace(/^@+/, '') || 'tuusuario'; return 'https://wa.me/34699756225?text=' + encodeURIComponent('Hola Jorge, soy @' + u + ', quiero saber cómo puedo organizar mejor mis finanzas.'); }
