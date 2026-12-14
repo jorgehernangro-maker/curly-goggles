@@ -320,12 +320,16 @@
     .proof { background: var(--sand); }
     .faq { background: var(--ivory); }
     .proof .card { border-color: rgba(221,217,206,0.7); }
-    /* ── Formulario previo al vídeo ── */
-    /* formulario emergente al entrar; el vídeo siempre a la vista */
-    .gate-wrap { position: fixed; inset: 0; z-index: 200; display: flex; padding: 24px; overflow-y: auto; background: rgba(20,26,8,0.97); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-    .gate-wrap[hidden] { display: none; }
-    .gate-wrap .gate { margin: auto; width: 100%; max-width: 780px; }
-    body.gate-open { overflow: hidden; }
+    /* ── Formulario: aparece bajo el vídeo a los 60 s de reproducción (Jorge, 14 dic. 2026) ── */
+    /* la web entera se ve desde el principio; solo el formulario espera */
+    .gate-band { background: var(--olive-dark); padding-top: 34px; }
+    .gate-band[hidden] { display: none; }
+    .gate-slot { max-width: 780px; margin: 0 auto; }
+    .gate-band.is-in .gate-slot { animation: gate-in 0.7s var(--ease) both; }
+    @keyframes gate-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    .gate-done { padding: 18px 24px; border-radius: 18px; text-align: center; font-size: 16px; font-weight: 500; color: var(--gold-soft); border: 1px solid rgba(217,192,122,0.45); }
+    .gate-done[hidden] { display: none; }
+    @media (prefers-reduced-motion: reduce) { .gate-band.is-in .gate-slot { animation: none; } }
     .gate__or { margin: 18px auto 0; font-size: 13px; color: var(--gray-mid); }
     .gate .btn--wa { margin-top: 10px; color: #fff; background: #1F8F4E; }
     .gate .btn--wa:hover { background: #18773F; }
@@ -334,7 +338,7 @@
     .vsl-go small { font-family: var(--font-display); font-style: italic; font-size: 20px; color: rgba(255,255,255,0.9); text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
     .vsl-go:hover .play { transform: scale(1.05); }
     .vsl-go .play { transition: transform 0.3s var(--ease); }
-    .frame:not(.is-locked) .vsl-go { display: none; }
+    .frame:not(.is-cover) .vsl-go { display: none; }
     /* el vídeo, protagonista: más ancho y más arriba */
     .stage .container { max-width: 1280px; }
     .frame { max-width: 1160px; }
@@ -361,7 +365,6 @@
     .gate .btn { margin-top: 24px; }
     @media (max-width: 640px) {
       .gate { padding: 30px 20px; border-radius: 18px; }
-      .gate-wrap { padding: 12px; }
       .vsl-go small { font-size: 16px; }
       .gate__grid { grid-template-columns: 1fr; }
     }
@@ -385,10 +388,10 @@
 
     <div class="stage">
       <div class="container">
-        <div class="frame is-locked">
+        <div class="frame is-cover">
           <div class="video">
             <video controls playsinline preload="metadata" poster="vsl-poster.jpg?v=3" title="Vídeo: ordena tu dinero en 4 bloques"><source src="vsl.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video>
-            <!-- Mientras no se ha rellenado el formulario: portada con play que abre el formulario -->
+            <!-- Portada con play: al pulsar se quita y empieza el vídeo (sin pedir datos antes) -->
             <button class="vsl-go" id="vsl-go" type="button" aria-label="Ver el vídeo"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><small>Mira el vídeo completo · 14 min</small></button>
           </div>
         </div>
@@ -399,9 +402,10 @@
     </div></div>
   </section>
 
-  <!-- Formulario previo al vídeo: se abre al entrar en la web. Envía a la pestaña «Entradas web» de la hoja del test (Apps Script, campo «hoja»). -->
-  <div class="gate-wrap" id="gate-wrap" hidden>
-          <form class="gate" id="gate" novalidate role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <!-- Formulario: oculto hasta que el vídeo lleva 60 s reproducidos (Jorge, 14 dic. 2026); luego sale aquí, justo bajo el vídeo, y se queda.
+       Envía a la pestaña «Entradas web» de la hoja del test (Apps Script, campo «hoja»). -->
+  <div class="gate-band" id="gate-band" hidden><div class="container"><div class="gate-slot">
+          <form class="gate" id="gate" novalidate aria-labelledby="gate-title">
             <p class="gate__tag">Antes de empezar</p>
             <h2 class="gate__title" id="gate-title">Déjame tus datos <em>y mira el vídeo</em></h2>
             <div class="gate__grid">
@@ -427,7 +431,8 @@
             <p class="gate__or">¿Prefieres hablar conmigo directamente?</p>
             <a class="btn btn--wa" id="gate-wa" href="https://wa.me/34699756225?text=Hola%20Jorge%2C%20soy%20%40tuusuario%2C%20quiero%20saber%20c%C3%B3mo%20puedo%20organizar%20mejor%20mis%20finanzas." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.5 3.9 1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>Escríbeme por WhatsApp</a>
           </form>
-  </div>
+          <p class="gate-done" id="gate-done" hidden role="status">Recibido, gracias.</p>
+  </div></div></div>
 
   <!-- 2 · BOTÓN BAJO EL VÍDEO -->
   <section class="band">
@@ -652,23 +657,57 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-    // formulario previo al vídeo: se abre al entrar y se pide una vez por navegador
+    // vídeo libre desde el principio; el formulario sale bajo el vídeo cuando lleva 60 s reproducidos (Jorge, 14 dic. 2026)
     (function () {
       var REGISTRO_URL = 'https://script.google.com/macros/s/AKfycbwRbb1Bv_cMg1B4DfebI0FZrALj8X1w7AoNAevL3oK_Ayp_ScxTQOgYT9p7Mgs0QrCQ_Q/exec';
-      var KEY = 'jhg-vsl-ok', frame = document.querySelector('.frame'), f = document.getElementById('gate'), err = document.getElementById('gate-err');
-      var wrap = document.getElementById('gate-wrap'), go = document.getElementById('vsl-go');
-      if (!frame || !f || !wrap) return;
+      var KEY = 'jhg-vsl-ok';      // ya dejó sus datos: no se le vuelve a pedir
+      var KEY60 = 'jhg-vsl-60';    // ya vio 60 s: el formulario sale visible al volver
+      var NEED = 60;               // segundos de reproducción real
+      var frame = document.querySelector('.frame'), f = document.getElementById('gate'), err = document.getElementById('gate-err');
+      var band = document.getElementById('gate-band'), done = document.getElementById('gate-done'), go = document.getElementById('vsl-go');
+      if (!frame || !f || !band) return;
       var vid = frame.querySelector('video');
-      var ok = false; try { ok = localStorage.getItem(KEY) === '1'; } catch (e) {}
-      function abrir() { wrap.hidden = false; document.body.classList.add('gate-open'); setTimeout(function () { try { f.nombre.focus({ preventScroll: true }); } catch (e) {} }, 60); }
-      function cerrar() { wrap.hidden = true; document.body.classList.remove('gate-open'); }
-      if (ok) { frame.classList.remove('is-locked'); if (go) go.remove(); return; }
-      if (vid) vid.removeAttribute('controls');
-      if (go) go.addEventListener('click', abrir);
+      function leer(k) { try { return localStorage.getItem(k) === '1'; } catch (e) { return false; } }
+      function guardar(k) { try { localStorage.setItem(k, '1'); } catch (e) {} }
+
+      // portada con play: se quita al empezar el vídeo
+      function quitarPortada() { frame.classList.remove('is-cover'); if (go) { go.remove(); go = null; } if (vid) vid.controls = true; }
+      if (vid) {
+        vid.removeAttribute('controls');
+        if (go) go.addEventListener('click', function () { quitarPortada(); vid.play().catch(function () {}); });
+        vid.addEventListener('play', quitarPortada);
+      } else { quitarPortada(); }
+
+      // formulario
+      var shown = false;
+      function mostrar(conEntrada) {
+        if (shown) return; shown = true;
+        band.hidden = false;
+        if (conEntrada) band.classList.add('is-in');
+        guardar(KEY60);
+      }
+      if (leer(KEY)) { band.remove(); return; }
+      if (leer(KEY60)) mostrar(false);
+
+      // contador de reproducción real: solo suma mientras el vídeo avanza; pausa, saltos y pestaña cerrada no cuentan
+      var visto = 0, ultT = null, ultR = 0;
+      if (vid && !shown) {
+        vid.addEventListener('timeupdate', function () {
+          var t = vid.currentTime, r = performance.now();
+          if (vid.paused || vid.seeking || vid.ended) { ultT = null; return; }
+          if (ultT !== null) {
+            var d = t - ultT, max = (r - ultR) / 1000 * (vid.playbackRate || 1) + 1;
+            if (d > 0 && d <= max) visto += d;
+          }
+          ultT = t; ultR = r;
+          if (visto >= NEED) mostrar(true);
+        });
+        ['seeking', 'pause', 'play', 'ended'].forEach(function (ev) { vid.addEventListener(ev, function () { ultT = null; }); });
+      }
+
       var wa = document.getElementById('gate-wa');
       function waTexto() { var u = f.instagram.value.trim().replace(/^@+/, '') || 'tuusuario'; return 'https://wa.me/34699756225?text=' + encodeURIComponent('Hola Jorge, soy @' + u + ', quiero saber cómo puedo organizar mejor mis finanzas.'); }
       if (wa) { f.instagram.addEventListener('input', function () { wa.href = waTexto(); }); wa.addEventListener('click', function () { wa.href = waTexto(); }); }
-      abrir();
       function origen() { try { var p = new URLSearchParams(location.search); return p.get('utm_source') || p.get('src') || (document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : 'Directo'); } catch (e) { return 'Directo'; } }
       f.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -682,10 +721,9 @@
         var ig = f.instagram.value.trim().replace(/^@?/, '@');
         var fila = { 'Nombre': f.nombre.value.trim(), 'Email': f.email.value.trim(), 'Teléfono': f.telefono.value.trim(), 'Instagram': ig, 'Quiere comunidad': f.comunidad.checked ? 'Sí' : 'No', 'Origen': origen(), 'Dispositivo': matchMedia('(pointer: coarse)').matches ? 'Móvil' : 'Ordenador' };
         try { fetch(REGISTRO_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ hoja: 'Entradas web', fila: fila }) }).catch(function () {}); } catch (e2) {}
-        try { localStorage.setItem(KEY, '1'); } catch (e3) {}
-        cerrar();
-        frame.classList.remove('is-locked'); if (go) go.remove();
-        if (vid) { vid.controls = true; frame.scrollIntoView({ behavior: 'smooth', block: 'center' }); vid.play().catch(function () {}); }
+        guardar(KEY);
+        // el vídeo sigue como estaba; el formulario deja paso a la confirmación
+        f.hidden = true; if (done) done.hidden = false;
       });
     })();
     // carruseles de testimonios
