@@ -320,21 +320,40 @@
     .proof { background: var(--sand); }
     .faq { background: var(--ivory); }
     .proof .card { border-color: rgba(221,217,206,0.7); }
-    /* ── Formulario previo al vídeo ── */
-    /* formulario emergente al entrar; el vídeo siempre a la vista */
-    .gate-wrap { position: fixed; inset: 0; z-index: 200; display: flex; padding: 24px; overflow-y: auto; background: rgba(20,26,8,0.97); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-    .gate-wrap[hidden] { display: none; }
-    .gate-wrap .gate { margin: auto; width: 100%; max-width: 780px; }
-    body.gate-open { overflow: hidden; }
+    /* ── Formulario encima del vídeo: a los 60 s de reproducción real el vídeo se corta (Jorge, 14 dic. 2026) ── */
+    /* la web entera se ve libre; solo el vídeo, pasado el minuto, pide los datos */
+    .vgate { position: absolute; inset: 0; z-index: 3; display: flex; padding: 10px; overflow-y: auto; overscroll-behavior: contain;
+      background: rgba(20,26,8,0.9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .vgate[hidden] { display: none; }
+    .vgate .gate { margin: auto; width: 100%; max-width: 760px; padding: 18px 36px 18px; }
+    .vgate .gate__title { margin-top: 0; }
+    .vgate .gate__grid { margin-top: 14px; gap: 10px 20px; }
+    .vgate .gate__grid input { padding: 10px 14px; }
+    .vgate .gate__ok { margin-top: 14px; }
+    .vgate .gate__ok--2 { margin-top: 8px; }
+    .vgate .gate .btn { border: 0; cursor: pointer; margin-top: 14px; padding-top: 13px; padding-bottom: 13px; }
+    .vgate .gate__or { margin-top: 10px; }
+    .vgate.is-in { animation: vgate-fade 0.5s var(--ease) both; }
+    .vgate.is-in .gate { animation: gate-in 0.6s 0.1s var(--ease) both; }
+    @keyframes vgate-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes gate-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    .gate-done { position: absolute; left: 50%; top: 18px; z-index: 3; max-width: calc(100% - 32px); transform: translateX(-50%); padding: 10px 20px; border-radius: 40px; pointer-events: none;
+      font-size: 14.5px; font-weight: 500; line-height: 1.4; text-align: center; color: var(--white);
+      background: rgba(44,58,22,0.88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(217,192,122,0.55); transition: opacity 0.6s var(--ease); }
+    .gate-done[hidden] { display: none; }
+    .gate-done.off { opacity: 0; }
+    @media (prefers-reduced-motion: reduce) { .vgate.is-in, .vgate.is-in .gate { animation: none; } }
     .gate__or { margin: 18px auto 0; font-size: 13px; color: var(--gray-mid); }
     .gate .btn--wa { margin-top: 10px; color: #fff; background: #1F8F4E; }
     .gate .btn--wa:hover { background: #18773F; }
+    .vgate .gate .btn--skip { display: flex; width: fit-content; margin: 10px auto 0; color: var(--olive-dark); background: transparent; border: 1.5px solid var(--olive-dark); }
+    .vgate .gate .btn--skip:hover { background: rgba(44,58,22,0.07); }
     .gate .btn--wa svg { width: 20px; height: 20px; flex: none; }
     .vsl-go { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 16px; width: 100%; padding: 0 0 9%; border: 0; cursor: pointer; font: inherit; background: linear-gradient(180deg, rgba(20,26,8,0) 45%, rgba(20,26,8,0.5) 100%); }
     .vsl-go small { font-family: var(--font-display); font-style: italic; font-size: 20px; color: rgba(255,255,255,0.9); text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
     .vsl-go:hover .play { transform: scale(1.05); }
     .vsl-go .play { transition: transform 0.3s var(--ease); }
-    .frame:not(.is-locked) .vsl-go { display: none; }
+    .frame:not(.is-cover) .vsl-go { display: none; }
     /* el vídeo, protagonista: más ancho y más arriba */
     .stage .container { max-width: 1280px; }
     .frame { max-width: 1160px; }
@@ -361,9 +380,16 @@
     .gate .btn { margin-top: 24px; }
     @media (max-width: 640px) {
       .gate { padding: 30px 20px; border-radius: 18px; }
-      .gate-wrap { padding: 12px; }
       .vsl-go small { font-size: 16px; }
       .gate__grid { grid-template-columns: 1fr; }
+      .vgate .gate { padding: 24px 18px 26px; }
+      .vgate .gate .btn--skip { width: 100%; }
+    }
+    /* móvil y tableta: el recuadro del vídeo es pequeño para el formulario; al cortar, el recuadro crece y el formulario ocupa su sitio */
+    @media (max-width: 900px) {
+      .video.is-gated { aspect-ratio: auto; background: var(--olive-deep); }
+      .video.is-gated video { visibility: hidden; height: 0; }
+      .video.is-gated .vgate { position: relative; inset: auto; padding: 12px; overflow: visible; background: var(--olive-deep); }
     }
   </style>
 </head>
@@ -385,11 +411,43 @@
 
     <div class="stage">
       <div class="container">
-        <div class="frame is-locked">
+        <div class="frame is-cover">
           <div class="video">
             <video controls playsinline preload="metadata" poster="vsl-poster.jpg?v=3" title="Vídeo: ordena tu dinero en 4 bloques"><source src="vsl.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video>
-            <!-- Mientras no se ha rellenado el formulario: portada con play que abre el formulario -->
+            <!-- Portada con play: al pulsar se quita y empieza el vídeo (sin pedir datos antes) -->
             <button class="vsl-go" id="vsl-go" type="button" aria-label="Ver el vídeo"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><small>Mira el vídeo completo · 14 min</small></button>
+            <!-- Formulario encima del vídeo: sale cuando el vídeo lleva 60 s reproducidos de verdad; el vídeo se corta y sigue al enviar o al pulsar «Seguir viendo sin dejar mis datos» (Jorge, 14 dic. 2026).
+                 Envía a la pestaña «Entradas web» de la hoja del test (Apps Script, campo «hoja»). -->
+            <div class="vgate" id="vgate" hidden>
+              <form class="gate" id="gate" novalidate aria-labelledby="gate-title">
+                <h2 class="gate__title" id="gate-title">Seguir viendo</h2>
+                <div class="gate__grid">
+                  <label>Nombre<input type="text" name="nombre" autocomplete="name" required></label>
+                  <label>Email<input type="email" name="email" autocomplete="email" required></label>
+                  <label>Teléfono<input type="tel" name="telefono" autocomplete="tel" inputmode="tel" required></label>
+                  <label>Instagram<input type="text" name="instagram" placeholder="@tuusuario" autocapitalize="off" required></label>
+                </div>
+                <!-- Textos de Legal (Legal/borradores/aviso-formulario-landing.md, 3 dic. 2026), cambiados por Jorge el 4 dic. 2026 (6 meses, casilla de comunidad, sin «Por qué puedo», «Quién más los ve: nadie»). 14 dic. 2026: finalidad «ver tu caso» en lugar de «acceso al vídeo» (Jorge; revisor de cumplimiento: apto). 14 dic. 2026: textos de cifrado, EE. UU. y plazo de Legal (Legal/revisiones/2026-12-14-formulario-cifrado-vsl.md §3). Cuando exista la política de privacidad, «Más información» pasa a ser su enlace y el desplegable se quita. -->
+                <label class="gate__ok"><input type="checkbox" name="acepto" required><span>Acepto que Jorge Hernán-Gómez Rodríguez guarde estos datos para ponerse en contacto conmigo (email, teléfono, WhatsApp o Instagram) y ver mi caso.</span></label>
+                <label class="gate__ok gate__ok--2"><input type="checkbox" name="comunidad"><span>Quiero entrar en la comunidad de WhatsApp para estar al día de todo.</span></label>
+                <p class="gate__note">Tus datos se cifran en tu navegador y solo yo puedo leerlos: los guardo en mi ordenador durante 6 meses como máximo desde nuestro último contacto. Puedes retirar tu permiso y pedir que los borre o corrija cuando quieras <a href="https://wa.me/34699756225" target="_blank" rel="noopener">escribiéndome por WhatsApp</a>.</p>
+                <details class="gate__info">
+                  <summary>Más información</summary>
+                  <p><b>Quién trata tus datos:</b> Jorge Hernán-Gómez Rodríguez. Contacto: WhatsApp +34 699 756 225.</p>
+                  <p><b>Para qué:</b> ponerme en contacto contigo para ver tu caso y, solo si marcas la segunda casilla, añadirte a la comunidad de WhatsApp. No te contactaré para nada más.</p>
+                  <p><b>Quién más los ve:</b> nadie puede leerlos salvo yo. Se cifran en tu navegador y Google, que solo los guarda de paso como proveedor técnico hasta que los recojo, recibe un paquete que no puede abrir. Sí registra la IP y la hora del envío, y puede tratarlas en EE. UU., que cuenta con una decisión de la Comisión Europea que reconoce sus garantías (Marco de Privacidad de Datos UE-EE. UU.). Yo los descifro y los guardo en mi ordenador.</p>
+                  <p><b>Cuánto tiempo:</b> en mi ordenador, hasta que me pidas borrarlos y, como máximo, 6 meses desde nuestro último contacto. De Google se borran en cuanto los recojo.</p>
+                  <p><b>Tus derechos:</b> puedes pedirme ver, corregir, borrar o llevarte tus datos, oponerte a que los use o pedir que deje de usarlos un tiempo, escribiéndome por WhatsApp. Si crees que no lo hago bien, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>).</p>
+                </details>
+                <p class="gate__err" id="gate-err" hidden>Revisa los campos: faltan datos o alguno no es válido.</p>
+                <button class="btn btn--gold" type="submit">Enviar y seguir viendo</button>
+                <!-- Salida sin datos (revisor de cumplimiento; Jorge, 14 dic. 2026): el vídeo sigue y no se guarda nada en la hoja -->
+                <button class="btn btn--skip" id="gate-skip" type="button">Seguir viendo sin dejar mis datos</button>
+                <p class="gate__or">¿Prefieres hablar conmigo directamente?</p>
+                <a class="btn btn--wa" id="gate-wa" href="https://wa.me/34699756225?text=Hola%20Jorge%2C%20soy%20%40tuusuario%2C%20quiero%20saber%20c%C3%B3mo%20puedo%20organizar%20mejor%20mis%20finanzas." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.5 3.9 1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>Escríbeme por WhatsApp</a>
+              </form>
+            </div>
+            <p class="gate-done" id="gate-done" hidden role="status">Recibido. Te escribo yo para que veamos tu caso.</p>
           </div>
         </div>
       </div>
@@ -399,35 +457,6 @@
     </div></div>
   </section>
 
-  <!-- Formulario previo al vídeo: se abre al entrar en la web. Envía a la pestaña «Entradas web» de la hoja del test (Apps Script, campo «hoja»). -->
-  <div class="gate-wrap" id="gate-wrap" hidden>
-          <form class="gate" id="gate" novalidate role="dialog" aria-modal="true" aria-labelledby="gate-title">
-            <p class="gate__tag">Antes de empezar</p>
-            <h2 class="gate__title" id="gate-title">Déjame tus datos <em>y mira el vídeo</em></h2>
-            <div class="gate__grid">
-              <label>Nombre<input type="text" name="nombre" autocomplete="name" required></label>
-              <label>Email<input type="email" name="email" autocomplete="email" required></label>
-              <label>Teléfono<input type="tel" name="telefono" autocomplete="tel" inputmode="tel" required></label>
-              <label>Instagram<input type="text" name="instagram" placeholder="@tuusuario" autocapitalize="off" required></label>
-            </div>
-            <!-- Textos de Legal (Legal/borradores/aviso-formulario-landing.md, 3 dic. 2026), cambiados por Jorge el 4 dic. 2026 (6 meses, casilla de comunidad, sin «Por qué puedo», «Quién más los ve: nadie»). Cuando exista la política de privacidad, «Más información» pasa a ser su enlace y el desplegable se quita. -->
-            <label class="gate__ok"><input type="checkbox" name="acepto" required><span>Acepto que Jorge Hernán-Gómez Rodríguez guarde estos datos para darme acceso al vídeo.</span></label>
-            <label class="gate__ok gate__ok--2"><input type="checkbox" name="comunidad"><span>Quiero entrar en la comunidad de WhatsApp para estar al día de todo.</span></label>
-            <p class="gate__note">Tus datos se guardan en una base de datos privada durante 6 meses como máximo desde nuestro último contacto. Puedes retirar tu permiso y pedir que los borre o corrija cuando quieras <a href="https://wa.me/34699756225" target="_blank" rel="noopener">escribiéndome por WhatsApp</a>.</p>
-            <details class="gate__info">
-              <summary>Más información</summary>
-              <p><b>Quién trata tus datos:</b> Jorge Hernán-Gómez Rodríguez. Contacto: WhatsApp +34 699 756 225.</p>
-              <p><b>Para qué:</b> darte acceso al vídeo y, solo si marcas la segunda casilla, añadirte a la comunidad de WhatsApp. No te contactaré para nada más.</p>
-              <p><b>Quién más los ve:</b> nadie. Se guardan en privado, de acuerdo con la legislación europea aplicable.</p>
-              <p><b>Cuánto tiempo:</b> hasta que me pidas borrarlos y, como máximo, 6 meses desde nuestro último contacto.</p>
-              <p><b>Tus derechos:</b> puedes pedirme ver, corregir, borrar o llevarte tus datos, oponerte a que los use o pedir que deje de usarlos un tiempo, escribiéndome por WhatsApp. Si crees que no lo hago bien, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>).</p>
-            </details>
-            <p class="gate__err" id="gate-err" hidden>Revisa los campos: faltan datos o alguno no es válido.</p>
-            <button class="btn btn--gold" type="submit">Ver el vídeo</button>
-            <p class="gate__or">¿Prefieres hablar conmigo directamente?</p>
-            <a class="btn btn--wa" id="gate-wa" href="https://wa.me/34699756225?text=Hola%20Jorge%2C%20soy%20%40tuusuario%2C%20quiero%20saber%20c%C3%B3mo%20puedo%20organizar%20mejor%20mis%20finanzas." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.5 3.9 1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>Escríbeme por WhatsApp</a>
-          </form>
-  </div>
 
   <!-- 2 · BOTÓN BAJO EL VÍDEO -->
   <section class="band">
@@ -652,23 +681,101 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-    // formulario previo al vídeo: se abre al entrar y se pide una vez por navegador
+    // a los 60 s de reproducción real el vídeo se corta y el formulario sale encima; al enviarlo, el vídeo sigue (Jorge, 14 dic. 2026)
     (function () {
       var REGISTRO_URL = 'https://script.google.com/macros/s/AKfycbwRbb1Bv_cMg1B4DfebI0FZrALj8X1w7AoNAevL3oK_Ayp_ScxTQOgYT9p7Mgs0QrCQ_Q/exec';
-      var KEY = 'jhg-vsl-ok', frame = document.querySelector('.frame'), f = document.getElementById('gate'), err = document.getElementById('gate-err');
-      var wrap = document.getElementById('gate-wrap'), go = document.getElementById('vsl-go');
-      if (!frame || !f || !wrap) return;
-      var vid = frame.querySelector('video');
-      var ok = false; try { ok = localStorage.getItem(KEY) === '1'; } catch (e) {}
-      function abrir() { wrap.hidden = false; document.body.classList.add('gate-open'); setTimeout(function () { try { f.nombre.focus({ preventScroll: true }); } catch (e) {} }, 60); }
-      function cerrar() { wrap.hidden = true; document.body.classList.remove('gate-open'); }
-      if (ok) { frame.classList.remove('is-locked'); if (go) go.remove(); return; }
-      if (vid) vid.removeAttribute('controls');
-      if (go) go.addEventListener('click', abrir);
+      var KEY = 'jhg-vsl-ok';      // ya dejó sus datos: el vídeo no se vuelve a cortar
+      var NEED = 60;               // segundos de reproducción real
+      var frame = document.querySelector('.frame'), f = document.getElementById('gate'), err = document.getElementById('gate-err');
+      var gate = document.getElementById('vgate'), done = document.getElementById('gate-done'), go = document.getElementById('vsl-go');
+      if (!frame || !f || !gate) return;
+      var box = frame.querySelector('.video'), vid = frame.querySelector('video');
+      function leer(k) { try { return localStorage.getItem(k) === '1'; } catch (e) { return false; } }
+      function guardar(k) { try { localStorage.setItem(k, '1'); } catch (e) {} }
+
+      // portada con play: se quita al empezar el vídeo
+      function quitarPortada() { frame.classList.remove('is-cover'); if (go) { go.remove(); go = null; } if (vid) vid.controls = true; }
+      if (vid) {
+        vid.removeAttribute('controls');
+        if (go) go.addEventListener('click', function () { quitarPortada(); vid.play().catch(function () {}); });
+        vid.addEventListener('play', quitarPortada);
+      } else { quitarPortada(); }
+
+      if (leer(KEY) || !vid || !box) { gate.remove(); return; }
+
+      var cortado = false, abierto = false, libre = false;
+      function salirPantallaCompleta() {
+        try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {}); } catch (e) {}
+        try { if (vid.webkitDisplayingFullscreen && vid.webkitExitFullscreen) vid.webkitExitFullscreen(); } catch (e) {}
+      }
+      function cortar() {
+        vid.pause();
+        if (abierto) return;
+        abierto = true; cortado = true;
+        salirPantallaCompleta();
+        box.classList.add('is-gated');
+        gate.hidden = false;
+        gate.classList.remove('is-in'); void gate.offsetWidth; gate.classList.add('is-in');
+        gate.scrollTop = 0;
+        var r = box.getBoundingClientRect(), vh = window.innerHeight || document.documentElement.clientHeight;
+        if (r.top < 0 || r.bottom > vh) {
+          var blk = r.height > vh ? 'start' : 'center';
+          box.scrollIntoView({ behavior: 'smooth', block: blk });
+          // si el navegador no hace el desplazamiento suave, salto directo
+          setTimeout(function () { var q = box.getBoundingClientRect(); if (blk === 'start' ? Math.abs(q.top) > 40 : (q.top < 0 || q.bottom > vh)) { var h = document.documentElement, sb = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; box.scrollIntoView({ block: blk }); h.style.scrollBehavior = sb; } }, 800);
+        }
+      }
+
+      // contador de reproducción real: solo suma mientras el vídeo avanza; pausa, saltos y pestaña cerrada no cuentan
+      var visto = 0, ultT = null, ultR = 0;
+      vid.addEventListener('timeupdate', function () {
+        if (libre) return;
+        if (abierto) { if (!vid.paused) vid.pause(); return; }
+        var t = vid.currentTime, r = performance.now();
+        if (vid.paused || vid.seeking || vid.ended) { ultT = null; return; }
+        if (cortado && t >= NEED) { cortar(); return; }
+        if (ultT !== null) {
+          var d = t - ultT, max = (r - ultR) / 1000 * (vid.playbackRate || 1) + 1;
+          if (d > 0 && d <= max) visto += d;
+        }
+        ultT = t; ultR = r;
+        if (visto >= NEED) cortar();
+      });
+      ['seeking', 'pause', 'play', 'ended'].forEach(function (ev) { vid.addEventListener(ev, function () { ultT = null; }); });
+      // play sin haber rellenado: se vuelve a parar
+      vid.addEventListener('play', function () { if (!libre && (abierto || (cortado && vid.currentTime >= NEED))) cortar(); });
+
+      // salida sin datos: el vídeo sigue y en esta visita no se vuelve a cortar; no se envía ni se guarda nada
+      // (si vuelve otro día, como no dejó datos, se le vuelve a cortar a los 60 s de reproducción real; para recordar
+      //  el corte no se guarda nada en el navegador: Legal, 14 dic. 2026; solo se guarda jhg-vsl-ok)
+      var skip = document.getElementById('gate-skip');
+      if (skip) skip.addEventListener('click', function () {
+        libre = true; abierto = false;
+        box.classList.remove('is-gated');
+        gate.remove();
+        var r = box.getBoundingClientRect();
+        if (r.top < 0) box.scrollIntoView({ block: 'center' });
+        vid.play().catch(function () {});
+      });
+
       var wa = document.getElementById('gate-wa');
       function waTexto() { var u = f.instagram.value.trim().replace(/^@+/, '') || 'tuusuario'; return 'https://wa.me/34699756225?text=' + encodeURIComponent('Hola Jorge, soy @' + u + ', quiero saber cómo puedo organizar mejor mis finanzas.'); }
       if (wa) { f.instagram.addEventListener('input', function () { wa.href = waTexto(); }); wa.addEventListener('click', function () { wa.href = waTexto(); }); }
-      abrir();
+      // los datos se cifran en el navegador con la clave pública de Jorge: Google solo guarda un paquete que no puede leer.
+      // La clave privada solo está en el ordenador de Jorge (fuera del repo). Si no se puede cifrar, no se envía nada.
+      var CLAVE_PUBLICA = {"kty":"RSA","alg":"RSA-OAEP-256","e":"AQAB","n":"vg4J3cUXvaOILKOxprowGtC1DB0WZ3V19BlpBN3VOpBY6KFW67X-WFdg_PRjDRj-diE46hbklKq5lTpU3jeFWS9dLXEejYT1f05-2Uy5PnrdP9_-BYLd-Cstawjp8g9aooe28gxFTbeIb8N3JxRkD70o4BM-lrCbXxzCvIuRlqfr2Luk9aYAYMwY4opLza69iU09WHtrSD6qz7-l92RmCnFxB2I7rERAyodw5r9P80wozNals7vIVRKiDw7Quwp1KhG-vewHRMTNl1xsAukCqCQm4Rt5jqIqgux3nszAeP6eveljQtDXhEk3168hOjByOuVZjnHwUEhcpHeiTX4uAePG1W8xt6hCuzkrn9U4To3CtIXerMyJ7wuY2HdLNDr8G5dZ1jQW7IFYeeK0jUsxQQeAVxeLiZqvKFk2CCRaWQu3SmcrGXl2ScDG52cdvzqGhR75YNJwImIa0RuvrK8ZLq_zlEXdA5GBMEgr8mdl82XubxWq5qA6ap2xUuhcAhsG5WYBPmypYTQJHC7IusrykLU8ZSduJMpFvM2v450WkvrfptjxN8H3gJNDjHwPinfCIqDLHMug3r_l3op2ZUyxO4BK5DcyUnBRTDmpYRIP451wzBRW2MlDYGINK4BWy5UJCyoZaLRpWOlpafIma3NxCUxq3oMv-dSqc5KNXap90HU"};
+      function b64(buf) { var s = '', b = new Uint8Array(buf); for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); }
+      function cifrar(datos) {
+        var c = window.crypto && crypto.subtle;
+        if (!c) return Promise.reject(new Error('sin cifrado'));
+        var iv = crypto.getRandomValues(new Uint8Array(12)), clave, ct;
+        return c.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt']).then(function (k) {
+          clave = k; return c.encrypt({ name: 'AES-GCM', iv: iv }, k, new TextEncoder().encode(JSON.stringify(datos)));
+        }).then(function (x) { ct = x; return c.exportKey('raw', clave);
+        }).then(function (raw) {
+          return c.importKey('jwk', CLAVE_PUBLICA, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt']).then(function (pk) { return c.encrypt({ name: 'RSA-OAEP' }, pk, raw); });
+        }).then(function (k) { return { v: 1, k: b64(k), iv: b64(iv), c: b64(ct) }; });
+      }
       function origen() { try { var p = new URLSearchParams(location.search); return p.get('utm_source') || p.get('src') || (document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : 'Directo'); } catch (e) { return 'Directo'; } }
       f.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -680,12 +787,23 @@
         });
         err.hidden = !bad; if (bad) return;
         var ig = f.instagram.value.trim().replace(/^@?/, '@');
-        var fila = { 'Nombre': f.nombre.value.trim(), 'Email': f.email.value.trim(), 'Teléfono': f.telefono.value.trim(), 'Instagram': ig, 'Quiere comunidad': f.comunidad.checked ? 'Sí' : 'No', 'Origen': origen(), 'Dispositivo': matchMedia('(pointer: coarse)').matches ? 'Móvil' : 'Ordenador' };
-        try { fetch(REGISTRO_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ hoja: 'Entradas web', fila: fila }) }).catch(function () {}); } catch (e2) {}
-        try { localStorage.setItem(KEY, '1'); } catch (e3) {}
-        cerrar();
-        frame.classList.remove('is-locked'); if (go) go.remove();
-        if (vid) { vid.controls = true; frame.scrollIntoView({ behavior: 'smooth', block: 'center' }); vid.play().catch(function () {}); }
+        var datos = { 'Fecha': new Date().toISOString(), 'Nombre': f.nombre.value.trim(), 'Email': f.email.value.trim(), 'Teléfono': f.telefono.value.trim(), 'Instagram': ig, 'Acepta guardar datos': f.acepto.checked ? 'Sí' : 'No', 'Quiere comunidad': f.comunidad.checked ? 'Sí' : 'No', 'Origen': origen(), 'Dispositivo': matchMedia('(pointer: coarse)').matches ? 'Móvil' : 'Ordenador' };
+        cifrar(datos).then(function (paquete) {
+          return fetch(REGISTRO_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ tipo: 'entrada-cifrada', paquete: paquete }) });
+        }).catch(function () {});
+        guardar(KEY);
+        // el formulario se va y el vídeo sigue desde donde se cortó
+        libre = true; abierto = false;
+        box.classList.remove('is-gated');
+        gate.remove();
+        if (done) {
+          done.hidden = false;
+          setTimeout(function () { done.classList.add('off'); }, 4000);
+          setTimeout(function () { done.hidden = true; }, 4700);
+        }
+        var r = box.getBoundingClientRect();
+        if (r.top < 0) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        vid.play().catch(function () {});
       });
     })();
     // carruseles de testimonios
