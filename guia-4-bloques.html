@@ -318,6 +318,12 @@ body.locked { overflow: hidden; }
 .gate-card .btn { margin-top: 16px; }
 .gate-card .gate-note { margin-top: 14px; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
 .gate-note a { color: var(--ink-2); }
+.gate-card .gate-info { margin-top: 6px; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
+.gate-info summary { cursor: pointer; color: var(--olive); text-decoration: underline; }
+.gate-info p { margin-top: 6px; }
+.gate-info b { font-weight: 600; color: var(--ink-2); }
+.gate-info a { color: var(--ink-2); }
+.gate { overflow-y: auto; }
 .gate-card .link { display: block; margin: 6px auto 0; font-size: 14px; }
 
 /* escritorio: la torre a la izquierda en la página 1 */
@@ -859,8 +865,18 @@ function gate() {
       <label for="gate-name">Tu usuario de Instagram</label>
       <div class="ig-field"><span aria-hidden="true">@</span><input id="gate-name" name="ig" type="text" maxlength="60" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="tu.usuario" value="${esc(PREFILL)}" aria-describedby="gate-err"></div>
       <p class="gate-err" id="gate-err" role="alert" hidden>Escribe tu usuario de Instagram para seguir.</p>
+      <!-- Textos de Legal (Legal/revisiones/2026-12-14-test-4-bloques-cifrado.md §1). Jorge, 15 dic. 2026: le escriben primero (el «Para qué» se queda) y el test no se hace sin dejar el usuario. Cuando exista la política de privacidad, «Más información» pasa a ser su enlace y el desplegable se quita. -->
+      <p class="gate-note">Al pulsar «Empezar el test» aceptas que guarde tu usuario y tus respuestas solo para poder ayudarte si me escribes. Se cifran en tu navegador y solo yo puedo leerlos; los guardo en mi ordenador 6 meses como máximo desde nuestro último contacto. Puedes pedirme que los borre o corrija cuando quieras <a href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener">escribiéndome por WhatsApp</a>.${priv}</p>
+      <details class="gate-info">
+        <summary>Más información</summary>
+        <p><b>Quién trata tus datos:</b> Jorge Hernán-Gómez Rodríguez. Contacto: WhatsApp +34 699 756 225.</p>
+        <p><b>Para qué:</b> guardar tu usuario y tu resultado para, si me escribes, saber de dónde partimos y ayudarte. No los uso para nada más.</p>
+        <p><b>Por qué puedo:</b> porque lo aceptas al empezar el test. Puedes retirar tu permiso cuando quieras; lo hecho antes sigue siendo válido.</p>
+        <p><b>Quién más los ve:</b> nadie puede leerlos salvo yo. Se cifran en tu navegador y Google, que solo los guarda de paso como proveedor técnico hasta que los recojo, recibe un paquete que no puede abrir. Sí registra la IP y la hora del envío, y puede tratarlas en EE. UU., que cuenta con una decisión de la Comisión Europea que reconoce sus garantías (Marco de Privacidad de Datos UE-EE. UU.). Yo los descifro y los guardo en mi ordenador.</p>
+        <p><b>Cuánto tiempo:</b> en mi ordenador, hasta que me pidas borrarlos y, como máximo, 6 meses desde nuestro último contacto. De Google se borran en cuanto los recojo.</p>
+        <p><b>Tus derechos:</b> puedes pedirme ver, corregir, borrar o llevarte tus datos, oponerte a que los use o pedir que deje de usarlos un tiempo, escribiéndome por WhatsApp. Si crees que no lo hago bien, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>).</p>
+      </details>
       <button class="btn block" type="submit">Empezar el test</button>
-      <p class="gate-note">Guardo tu usuario y tus respuestas solo para poder ayudarte si me escribes. Se cifran en tu navegador y solo yo puedo leerlos: Google los guarda de paso sin poder abrirlos hasta que los recojo (sí registra la IP y la hora del envío, y puede tratarlas en EE. UU., que cuenta con una decisión de la Comisión Europea que reconoce sus garantías). Los guardo en mi ordenador 6 meses como máximo desde nuestro último contacto.${priv}</p>
       <button class="link" type="button" data-go="1">Volver a los bloques</button>
     </form>
   </div>`;
