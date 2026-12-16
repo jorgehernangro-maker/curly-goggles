@@ -708,12 +708,68 @@
     }
     .proof .card { background: rgba(248,245,239,0.96); }
     @media (min-width: 1000px) { .row--wins .card:first-child { background: var(--olive); border-color: var(--olive); } }
+    /* ══ Animaciones y escalera (Jorge, 16 dic. 2026) ══ */
+    /* vidrio más vidrioso */
+    .cal, .proof, .faq, .method { background: linear-gradient(150deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 38%), linear-gradient(180deg, rgba(50,66,24,0.74), rgba(28,37,13,0.82)); -webkit-backdrop-filter: blur(32px) saturate(1.8); backdrop-filter: blur(32px) saturate(1.8); border: 1px solid rgba(255,255,255,0.16); box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -1px 0 rgba(255,255,255,0.05), 0 30px 70px -40px rgba(20,26,8,0.55); }
+    .open .lead--after, .back { background: linear-gradient(150deg, rgba(255,255,255,0.12), rgba(255,255,255,0) 45%), rgba(34,45,16,0.8); border: 1px solid rgba(255,255,255,0.16); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8); }
+    .bgm__o { opacity: 0.8; }
+    /* portadas de las preguntas con filtro dorado */
+    .reel__v:not(.is-playing) video { filter: grayscale(1) sepia(0.85) saturate(1.5) brightness(0.92) contrast(1.05); }
+    .reel__v::after { background: linear-gradient(180deg, rgba(196,160,69,0.28) 0%, rgba(168,135,42,0.18) 45%, rgba(34,45,16,0.72) 100%); }
+    /* escalera de verdad: peldaños pegados, misma base, cada uno un escalón más alto */
+    .tower { align-items: end; gap: 0; }
+    .blk, .blk:nth-child(n) { justify-content: flex-start; border-radius: 0; box-shadow: inset 1px 0 0 rgba(0,0,0,0.06); }
+    .blk:nth-child(1) { min-height: 130px; border-radius: 16px 0 0 16px; }
+    .blk:nth-child(2) { min-height: 200px; border-radius: 16px 0 0 0; }
+    .blk:nth-child(3) { min-height: 270px; border-radius: 16px 0 0 0; }
+    .blk:nth-child(4) { min-height: 340px; border-radius: 16px 16px 16px 0; }
+    .tower .blk h3 { margin-top: 10px; }
+    @media (max-width: 640px) {
+      .tower { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+      .blk, .blk:nth-child(n) { width: 64%; min-height: 0; padding: 14px 16px 16px; border-radius: 0; }
+      .blk:nth-child(1) { margin-left: 0; border-radius: 16px 16px 0 16px; }
+      .blk:nth-child(2) { margin-left: 12%; border-radius: 0 16px 0 0; }
+      .blk:nth-child(3) { margin-left: 24%; border-radius: 0 16px 0 0; }
+      .blk:nth-child(4) { margin-left: 36%; border-radius: 0 16px 16px 16px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      /* latido del play del vídeo y del botón final */
+      .vsl-go .play { animation: latido 1.9s var(--ease) infinite; }
+      .play::after { animation: halo 1.9s var(--ease) infinite; opacity: 1; }
+      .close .btn { animation: latido-btn 1.9s var(--ease) infinite; }
+      @keyframes latido { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.08); } 28% { transform: scale(1); } 42% { transform: scale(1.05); } 60% { transform: scale(1); } }
+      @keyframes halo { 0% { transform: scale(0.9); opacity: 0.9; } 100% { transform: scale(1.45); opacity: 0; } }
+      @keyframes latido-btn { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(168,135,42,0.5); } 14% { transform: scale(1.05); } 28% { transform: scale(1); } 42% { transform: scale(1.03); } 70% { box-shadow: 0 0 0 18px rgba(168,135,42,0); } }
+      /* lo de debajo del vídeo entra al abrir la página */
+      .open .lead--after, .band .btn, .band .meta { animation: entra 0.8s var(--ease) both; }
+      .open .lead--after { animation-delay: 0.5s; }
+      .band .btn { animation-delay: 0.75s; }
+      .band .meta { animation-delay: 1s; }
+      @keyframes entra { from { opacity: 0; transform: translateY(18px) scale(0.96); } to { opacity: 1; transform: none; } }
+      /* pestañas de clientes: invitan a pasar */
+      .ptabs.invite button:not(.is-on) { animation: llama 2.4s var(--ease) 3; }
+      .ptabs.invite button:not(.is-on) ~ button:not(.is-on) { animation-delay: 0.35s; }
+      @keyframes llama { 0%, 100% { background: transparent; transform: none; } 20% { background: rgba(217,192,122,0.28); color: var(--ivory); transform: translateX(4px); } 40% { background: transparent; transform: none; } }
+      .ptabs::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(100deg, transparent 30%, rgba(246,237,213,0.22) 50%, transparent 70%) no-repeat; background-size: 220% 100%; background-position: 120% 0; }
+      .ptabs.invite::after { animation: brillo 2.4s var(--ease) 3; }
+      @keyframes brillo { to { background-position: -120% 0; } }
+      /* aviso para bajar */
+      .cue i { animation: baja 1.6s var(--ease) infinite; }
+      @keyframes baja { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(7px); opacity: 0.6; } }
+    }
+    .ptabs { position: relative; }
+    .cue { position: fixed; left: 50%; bottom: 22px; z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 16px 8px; border-radius: 999px; color: var(--olive-dark); font-size: 12.5px; font-weight: 500; background: rgba(248,245,239,0.7); border: 1px solid rgba(255,255,255,0.7); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); box-shadow: 0 12px 30px -16px rgba(20,26,8,0.45); transform: translate(-50%, 12px); opacity: 0; pointer-events: none; transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); }
+    .cue.is-on { opacity: 1; transform: translate(-50%, 0); }
+    .cue i { display: block; width: 14px; height: 14px; }
+    .cue svg { width: 14px; height: 14px; fill: none; stroke: var(--gold); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    @media (min-width: 900px) { .cue { left: auto; right: 28px; bottom: 28px; transform: translateY(12px); } .cue.is-on { transform: none; } }
   </style>
 </head>
 <body>
   <div class="bgm" aria-hidden="true"><div class="bgm__sky"></div><div class="bgm__o bgm__o--1"><i></i></div><div class="bgm__o bgm__o--2"><i></i></div><div class="bgm__o bgm__o--3"><i></i></div><div class="bgm__o bgm__o--4"><i></i></div></div>
 
   <a class="back" id="back" href="#top-video" aria-hidden="true" tabindex="-1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></i>Volver al vídeo</a>
+  <div class="cue" id="cue" aria-hidden="true">Desliza para ver más<i><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg></i></div>
   <header class="top">
     <div class="container">
       <a class="brand" href="#">Jorge <i>Hernán-Gómez Rodríguez</i></a>
@@ -1211,6 +1267,25 @@
       }
       tabs.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.row); }); });
       show('row--wins');
+    })();
+  </script>
+  <script>
+    // aviso «Desliza» al abrir y pestañas de clientes que invitan a pasar (Jorge, 16 dic. 2026)
+    (function () {
+      var cue = document.getElementById('cue');
+      if (cue) {
+        var t = setTimeout(function () { if (window.scrollY < 60) cue.classList.add('is-on'); }, 1400);
+        window.addEventListener('scroll', function () { if (window.scrollY > 60) { clearTimeout(t); cue.classList.remove('is-on'); } }, { passive: true });
+      }
+      var tabs = document.querySelector('.ptabs');
+      if (tabs && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (en) {
+          if (!en[0].isIntersecting) return;
+          tabs.classList.add('invite'); io.disconnect();
+        }, { threshold: 1 });
+        io.observe(tabs);
+        tabs.addEventListener('click', function () { tabs.classList.remove('invite'); });
+      }
     })();
   </script>
 </body>
