@@ -606,16 +606,61 @@
       .close { padding: 140px 0 80px; }
     }
     /* avanzar por el camino: en navegadores que lo permiten lo mueve la tarjeta gráfica, sin pasar por el programa de la página */
-    @keyframes walk { to { transform: scale(var(--walk, 1.8)); } }
+    @keyframes walk { to { transform: scale(1.5); } }
     @supports (animation-timeline: scroll()) {
       @media (prefers-reduced-motion: no-preference) {
         .walk img { animation: walk linear both; animation-timeline: scroll(root); }
       }
     }
+
+    /* ══ Vidrio y dos fondos para elegir (Jorge, 16 dic. 2026).
+       Opción A (por defecto): fondo diseñado con los colores de la marca, que baja de crema a oliva al hacer scroll.
+       Opción B (?fondo=foto): foto de un camino en el bosque que se acerca al bajar. Los paneles son vidrio, estilo Apple ══ */
+    .walk img { object-position: 48% 76%; transform-origin: 48% 76%; }
+    .top { background: rgba(248,245,239,0.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); border-bottom: 1px solid rgba(255,255,255,0.5); }
+    .open { background: none; }
+    .lead-band, .band { background: rgba(34,45,16,0.58); -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5); }
+    .lead-band { box-shadow: inset 0 1px 0 rgba(255,255,255,0.14); }
+    .cal, .proof, .faq, .method { background: rgba(248,245,239,0.52); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), inset 0 0 0 1px rgba(255,255,255,0.35), 0 30px 70px -40px rgba(20,26,8,0.45); }
+    .proof { box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), inset 1px 0 0 rgba(255,255,255,0.35), inset -1px 0 0 rgba(255,255,255,0.35); }
+    .faq { box-shadow: inset 1px 0 0 rgba(255,255,255,0.35), inset -1px 0 0 rgba(255,255,255,0.35), inset 0 -1px 0 rgba(255,255,255,0.35), 0 30px 70px -40px rgba(20,26,8,0.45); }
+    .card, .proof .card { background: rgba(255,255,255,0.66); border-color: rgba(255,255,255,0.7); }
+    .blk:nth-child(1) { background: rgba(255,255,255,0.7); }
+    .blk:nth-child(2) { background: rgba(236,240,220,0.8); }
+    .cal__card { box-shadow: 0 24px 60px -34px rgba(20,26,8,0.45); }
+    .close { background: none; }
+
+    /* opción A: fondo de marca. Un degradado alto que sube al bajar (crema arriba, oliva profundo al final) y manchas de luz que se mueven a distinta velocidad */
+    .bgm { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--ivory); }
+    .bgm > * { position: absolute; will-change: transform; }
+    .bgm__sky { left: 0; right: 0; top: 0; height: 400vh; background: linear-gradient(180deg, #F8F5EF 0%, #F6EDD5 16%, #ECF0DC 34%, #E3D7A8 54%, #C9CFA0 70%, #8E9E5E 83%, #3E5120 93%, #222D10 100%); --to: -300vh; }
+    .bgm__o { border-radius: 50%; }
+    .bgm__o i { position: absolute; inset: 0; border-radius: 50%; animation: float 24s ease-in-out infinite alternate; }
+    .bgm__o--1 { width: 70vmax; height: 70vmax; left: -18vmax; top: -10vh; --to: -60vh; }
+    .bgm__o--1 i { background: radial-gradient(circle, rgba(217,192,122,0.75), rgba(217,192,122,0) 66%); }
+    .bgm__o--2 { width: 60vmax; height: 60vmax; right: -16vmax; top: 30vh; --to: -140vh; }
+    .bgm__o--2 i { background: radial-gradient(circle, rgba(84,108,43,0.5), rgba(84,108,43,0) 66%); animation-duration: 30s; animation-delay: -8s; }
+    .bgm__o--3 { width: 56vmax; height: 56vmax; left: 10vw; top: 110vh; --to: -220vh; }
+    .bgm__o--3 i { background: radial-gradient(circle, rgba(196,160,69,0.6), rgba(196,160,69,0) 66%); animation-duration: 27s; animation-delay: -14s; }
+    .bgm__o--4 { width: 64vmax; height: 64vmax; right: -10vmax; top: 170vh; --to: -300vh; }
+    .bgm__o--4 i { background: radial-gradient(circle, rgba(217,192,122,0.45), rgba(217,192,122,0) 66%); animation-duration: 33s; animation-delay: -4s; }
+    @keyframes float { from { transform: translate3d(-4vmax, 0, 0) scale(1); } to { transform: translate3d(4vmax, -3vmax, 0) scale(1.08); } }
+    @keyframes rise { to { transform: translate3d(0, var(--to), 0); } }
+    @supports (animation-timeline: scroll()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .bgm__sky, .bgm__o { animation: rise linear both; animation-timeline: scroll(root); }
+      }
+    }
+    .fondo-foto .bgm, .fondo-marca .walk { display: none; }
+    .fondo-foto .open { background: linear-gradient(180deg, rgba(248,245,239,0.88) 0, rgba(248,245,239,0.6) 260px, rgba(248,245,239,0) 440px); }
+    .fondo-foto .close { background: linear-gradient(180deg, rgba(34,45,16,0) 0, rgba(34,45,16,0.6) 45%, var(--olive-deep) 100%); }
+    @media (prefers-reduced-motion: reduce) { .bgm__o i { animation: none; } }
   </style>
+  <script>document.documentElement.classList.add(/[?&]fondo=foto/.test(location.search) ? 'fondo-foto' : 'fondo-marca');</script>
 </head>
 <body>
-  <div class="walk" aria-hidden="true"><img src="fondo/camino.webp" alt="" decoding="async"></div>
+  <div class="bgm" aria-hidden="true"><div class="bgm__sky"></div><div class="bgm__o bgm__o--1"><i></i></div><div class="bgm__o bgm__o--2"><i></i></div><div class="bgm__o bgm__o--3"><i></i></div><div class="bgm__o bgm__o--4"><i></i></div></div>
+  <div class="walk" aria-hidden="true"><img alt="" decoding="async"></div>
 
   <header class="top">
     <div class="container">
@@ -1068,33 +1113,47 @@
     })();
   </script>
   <script>
-    // camino: el punto donde se acerca la foto es el final del camino (Jorge, 16 dic. 2026)
+    // fondo: opción A (marca) por defecto; opción B con ?fondo=foto. En la B, la foto se acerca al final del camino al bajar (Jorge, 16 dic. 2026)
     (function () {
-      var img = document.querySelector('.walk img');
-      if (!img) return;
-      var IW = 1330, IH = 2000, VX = 612, VY = 1390; // tamaño de la foto y final del camino en ella
+      var foto = /[?&]fondo=foto/.test(location.search);
+      document.documentElement.classList.add(foto ? 'fondo-foto' : 'fondo-marca');
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var css = window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');
-      function place() {
-        var vw = window.innerWidth, vh = window.innerHeight, s = Math.max(vw / IW, vh / IH), dw = IW * s, dh = IH * s;
-        var ox = Math.min(0, Math.max(vw - dw, vw * 0.5 - VX * s));
-        var oy = Math.min(0, Math.max(vh - dh, vh * (vw > vh ? 0.62 : 0.6) - VY * s));
-        var px = ((ox + VX * s) / vw * 100).toFixed(2) + '% ', py = ((oy + VY * s) / vh * 100).toFixed(2) + '%';
-        img.style.objectPosition = (dw > vw ? (-ox / (dw - vw) * 100).toFixed(2) : 50) + '% ' + (dh > vh ? (-oy / (dh - vh) * 100).toFixed(2) : 50) + '%';
-        img.style.transformOrigin = px + py;
-        img.style.setProperty('--walk', vw > vh ? '1.7' : '1.9');
+      var max = 1, queued = false, parts = [];
+      function measure() { max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight); }
+      function tick() { queued = false; var p = Math.min(1, window.scrollY / max); parts.forEach(function (f) { f(p); }); }
+      function follow() {
+        if (reduce || css || !parts.length) return;
+        measure(); tick();
+        window.addEventListener('resize', function () { measure(); tick(); });
+        window.addEventListener('load', function () { measure(); tick(); });
+        window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(tick); } }, { passive: true });
       }
-      place();
+      if (!foto) {
+        // respaldo sin animación ligada al scroll: mueve el degradado y las manchas
+        document.querySelectorAll('.bgm__sky, .bgm__o').forEach(function (el) {
+          var to = getComputedStyle(el).getPropertyValue('--to').trim(), n = parseFloat(to);
+          parts.push(function (p) { el.style.transform = 'translate3d(0,' + (n * p).toFixed(2) + 'vh,0)'; });
+        });
+        follow();
+        return;
+      }
+      var img = document.querySelector('.walk img');
+      // foto: «árboles forestales», de Lukasz Szmigiel en Unsplash (licencia de Unsplash, uso gratuito)
+      img.src = 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=2400&q=75&auto=format';
+      var FX = 0.48, FY = 0.76; // dónde se pierde el camino en la foto
+      function place() {
+        var iw = img.naturalWidth || 2400, ih = img.naturalHeight || 1600, vw = window.innerWidth, vh = window.innerHeight;
+        // la foto se agranda lo justo para que el final del camino quede a media pantalla
+        var s = Math.max(vw / iw, vh / ih, 0.42 * vh / ((1 - FY) * ih)), dw = iw * s, dh = ih * s;
+        var ox = Math.min(0, Math.max(vw - dw, vw * 0.5 - FX * dw)), oy = Math.min(0, Math.max(vh - dh, vh * 0.58 - FY * dh));
+        img.style.cssText += ';object-fit:fill;max-width:none;max-height:none;width:' + dw.toFixed(0) + 'px;height:' + dh.toFixed(0) + 'px;left:' + ox.toFixed(0) + 'px;top:' + oy.toFixed(0) + 'px;transform-origin:' + (FX * dw).toFixed(0) + 'px ' + (FY * dh).toFixed(0) + 'px';
+      }
+      img.addEventListener('load', place); place();
       window.addEventListener('resize', place);
-      if (reduce || css) return;
-      // respaldo para navegadores sin animación ligada al scroll
-      var max = 1, queued = false, end = 1.8;
-      function measure() { max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight); end = window.innerWidth > window.innerHeight ? 1.7 : 1.9; }
-      function tick() { queued = false; var p = Math.min(1, window.scrollY / max); img.style.transform = 'scale(' + (1 + (end - 1) * p).toFixed(4) + ')'; }
-      measure(); tick();
-      window.addEventListener('resize', function () { measure(); tick(); });
-      window.addEventListener('load', function () { measure(); tick(); });
-      window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(tick); } }, { passive: true });
+      var end = 1.5;
+      parts.push(function (p) { img.style.transform = 'scale(' + (1 + (end - 1) * p).toFixed(4) + ')'; });
+      follow();
     })();
   </script>
 </body>
