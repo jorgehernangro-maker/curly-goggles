@@ -559,8 +559,6 @@
        Las secciones son hojas sobre la foto y entre ellas se ve el camino. Un solo movimiento en toda la página ══ */
     html { background: var(--olive-deep); }
     body { background: transparent; }
-    .walk { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #8FA86B; }
-    .walk img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 46% 62%; transform-origin: 46% 62%; will-change: transform; }
     .top { background: rgba(248,245,239,0.94); }
     .open { background: linear-gradient(180deg, rgba(248,245,239,0.94) 0, rgba(248,245,239,0.7) 150px, rgba(248,245,239,0) 340px); }
     .open::before, .stage::after { display: none; }
@@ -606,17 +604,10 @@
       .close { padding: 140px 0 80px; }
     }
     /* avanzar por el camino: en navegadores que lo permiten lo mueve la tarjeta gráfica, sin pasar por el programa de la página */
-    @keyframes walk { to { transform: scale(1.5); } }
-    @supports (animation-timeline: scroll()) {
-      @media (prefers-reduced-motion: no-preference) {
-        .walk img { animation: walk linear both; animation-timeline: scroll(root); }
-      }
-    }
 
     /* ══ Vidrio y dos fondos para elegir (Jorge, 16 dic. 2026).
        Opción A (por defecto): fondo diseñado con los colores de la marca, que baja de crema a oliva al hacer scroll.
        Opción B (?fondo=foto): foto de un camino en el bosque que se acerca al bajar. Los paneles son vidrio, estilo Apple ══ */
-    .walk img { object-position: 48% 76%; transform-origin: 48% 76%; }
     .top { background: rgba(248,245,239,0.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); border-bottom: 1px solid rgba(255,255,255,0.5); }
     .open { background: none; }
     .lead-band, .band { background: rgba(34,45,16,0.58); -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5); }
@@ -651,28 +642,47 @@
         .bgm__sky, .bgm__o { animation: rise linear both; animation-timeline: scroll(root); }
       }
     }
-    .fondo-foto .bgm, .fondo-marca .walk { display: none; }
-    .fondo-foto .open { background: linear-gradient(180deg, rgba(248,245,239,0.88) 0, rgba(248,245,239,0.6) 260px, rgba(248,245,239,0) 440px); }
-    .fondo-foto .close { background: linear-gradient(180deg, rgba(34,45,16,0) 0, rgba(34,45,16,0.6) 45%, var(--olive-deep) 100%); }
     @media (prefers-reduced-motion: reduce) { .bgm__o i { animation: none; } }
+
+    /* ══ Fondo verde oscuro y vidrio claro delante (Jorge, 16 dic. 2026): sin huecos grandes; cada sección es un panel, también preguntas y clientes por separado ══ */
+    html, .bgm { background: var(--olive-deep); }
+    .bgm__sky { background: linear-gradient(180deg, #2C3A16 0%, #3E5120 22%, #2C3A16 45%, #34461A 68%, #222D10 100%); }
+    .bgm__o--1 i { background: radial-gradient(circle, rgba(196,160,69,0.42), rgba(196,160,69,0) 64%); }
+    .bgm__o--2 i { background: radial-gradient(circle, rgba(84,108,43,0.85), rgba(84,108,43,0) 64%); }
+    .bgm__o--3 i { background: radial-gradient(circle, rgba(217,192,122,0.32), rgba(217,192,122,0) 64%); }
+    .bgm__o--4 i { background: radial-gradient(circle, rgba(84,108,43,0.75), rgba(84,108,43,0) 64%); }
+    .top { background: rgba(34,45,16,0.45); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .top .brand { color: var(--ivory); }
+    .top .brand i, .top p b { color: var(--gold-soft); }
+    .top p { color: rgba(248,245,239,0.7); }
+    .open h1 span { color: var(--ivory); }
+    .open h1 em { color: var(--gold-soft); }
+    .stage .frame { box-shadow: 0 40px 90px -30px rgba(0,0,0,0.6); }
+    .lead-band, .band { background: rgba(62,81,32,0.5); }
+    .lead-band { box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), inset 1px 0 0 rgba(255,255,255,0.06), inset -1px 0 0 rgba(255,255,255,0.06); }
+    .band { box-shadow: inset 1px 0 0 rgba(255,255,255,0.06), inset -1px 0 0 rgba(255,255,255,0.06), inset 0 -1px 0 rgba(255,255,255,0.06); }
+    .cal, .proof, .faq, .method { background: rgba(248,245,239,0.84); border-radius: 28px; margin-top: 24px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), inset 0 0 0 1px rgba(255,255,255,0.4), 0 30px 70px -40px rgba(0,0,0,0.6); }
+    .close { padding: 120px 0 110px; }
+    @media (max-width: 640px) {
+      .cal, .proof, .faq, .method { border-radius: 20px; margin-top: 10px; }
+      .close { padding: 80px 0 76px; }
+    }
   </style>
-  <script>document.documentElement.classList.add(/[?&]fondo=foto/.test(location.search) ? 'fondo-foto' : 'fondo-marca');</script>
 </head>
 <body>
   <div class="bgm" aria-hidden="true"><div class="bgm__sky"></div><div class="bgm__o bgm__o--1"><i></i></div><div class="bgm__o bgm__o--2"><i></i></div><div class="bgm__o bgm__o--3"><i></i></div><div class="bgm__o bgm__o--4"><i></i></div></div>
-  <div class="walk" aria-hidden="true"><img alt="" decoding="async"></div>
 
   <header class="top">
     <div class="container">
       <a class="brand" href="#">Jorge <i>Hernán-Gómez Rodríguez</i></a>
-      <p>Psicólogo y asesor financiero MiFID II</p>
+      <p>Psicólogo <b>·</b> Asesor financiero MiFID II</p>
     </div>
   </header>
 
   <!-- 1 · APERTURA + VÍDEO PRINCIPAL -->
   <section class="open">
     <div class="container">
-      <h1><span>Ordena tu dinero en 4 bloques</span><em>y deja de improvisar con tu sueldo</em></h1>
+      <h1><span>Ordena tu dinero</span><em>y deja de improvisar</em></h1>
     </div>
 
     <div class="stage">
@@ -681,7 +691,7 @@
           <div class="video">
             <video controls playsinline preload="metadata" poster="vsl-poster.jpg?v=3" title="Vídeo: ordena tu dinero en 4 bloques"><source src="vsl.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video>
             <!-- Portada con play: al pulsar se quita y empieza el vídeo (sin pedir datos antes) -->
-            <button class="vsl-go" id="vsl-go" type="button" aria-label="Ver el vídeo"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><small>Mira el vídeo completo (14 min)</small></button>
+            <button class="vsl-go" id="vsl-go" type="button" aria-label="Ver el vídeo"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><small>Mira el vídeo completo · 14 min</small></button>
             <!-- Formulario encima del vídeo: sale cuando el vídeo lleva 60 s reproducidos de verdad; el vídeo se corta y sigue al enviar o al pulsar «Seguir viendo sin dejar mis datos» (Jorge, 14 dic. 2026).
                  Envía a la pestaña «Entradas web» de la hoja del test (Apps Script, campo «hoja»). -->
             <div class="vgate" id="vgate" hidden>
@@ -728,7 +738,7 @@
   <section class="band">
     <div class="container">
       <a href="#reservar" class="btn btn--gold">Reservar mi llamada de diagnóstico</a>
-      <p class="meta"><strong>Diagnóstico gratuito y sin compromiso.</strong> Plazas limitadas por semana.</p>
+      <p class="meta"><span><strong>Diagnóstico gratuito</strong></span><span>Sin compromiso</span></p>
     </div>
   </section>
 
@@ -758,7 +768,6 @@
        Para poner una foto: dentro de .ph-img pon <img src="foto.jpg" alt=""> (y borra el texto).
        Para poner la cara en el círculo: cambia <div class="who__av"></div> por <img class="who__av" src="cara.jpg" alt="">.
        Si un carrusel tiene una sola pieza, las flechas se ocultan solas. -->
-  <div class="vista" aria-hidden="true"></div>
 
   <section class="proof">
     <div class="container">
@@ -775,35 +784,35 @@
               <button class="ph-img ph-img--res has-img" type="button" aria-label="Ver la conversación en grande"><img src="testimonios/t1.webp" alt="Mensaje de WhatsApp de Elena y José, con las llaves de su casa" decoding="async" width="720" height="1280" style="object-position: 50% 4%" /></button>
               <div class="card__body">
                 <q>Muchas gracias por tu ayuda y por enseñarnos que se puede llegar a conseguir, aunque no esté todo a nuestro favor. Ya hemos firmado!!!</q>
-                <div class="who"><div class="who__av who__av--ini who__av--two">EJ</div><div><b>Elena y José</b><a class="who__ig" href="https://www.instagram.com/elenavigaral/" target="_blank" rel="noopener">@elenavigaral</a><span>Comprar su primera vivienda</span></div></div>
+                <div class="who"><div><b>Elena y José</b><a class="who__ig" href="https://www.instagram.com/elenavigaral/" target="_blank" rel="noopener">@elenavigaral</a><span>Comprar su primera vivienda</span></div></div>
               </div>
             </article>
             <article class="card card--quote">
               <button class="ph-img ph-img--res has-img" type="button" aria-label="Ver la conversación en grande"><img src="testimonios/t2.webp" alt="Mensaje de WhatsApp de Pablo" decoding="async" width="720" height="1280" /></button>
               <div class="card__body">
                 <q>Los primeros resultados ya están llegando.</q>
-                <div class="who"><div class="who__av who__av--ini">P</div><div><b>Pablo</b><a class="who__ig" href="https://www.instagram.com/phernan_89/" target="_blank" rel="noopener">@phernan_89</a><span>Rentabilizar sus ahorros parados</span></div></div>
+                <div class="who"><div><b>Pablo</b><a class="who__ig" href="https://www.instagram.com/phernan_89/" target="_blank" rel="noopener">@phernan_89</a><span>Rentabilizar sus ahorros parados</span></div></div>
               </div>
             </article>
             <article class="card card--quote">
               <button class="ph-img ph-img--res has-img" type="button" aria-label="Ver la conversación en grande"><img src="testimonios/t3.webp" alt="Mensaje de WhatsApp de Florencia y José Ignacio" decoding="async" width="720" height="1280" /></button>
               <div class="card__body">
                 <q>La planificación que nos has ayudado a crear nos ha servido para cancelar el préstamo totalmente inútil que teníamos de nuestro coche.</q>
-                <div class="who"><div class="who__av who__av--ini who__av--two">FJ</div><div><b>Florencia y José Ignacio</b><span>Préstamo del coche cancelado</span></div></div>
+                <div class="who"><div><b>Florencia y José Ignacio</b><span>Préstamo del coche cancelado</span></div></div>
               </div>
             </article>
             <article class="card card--quote">
               <button class="ph-img ph-img--res has-img" type="button" aria-label="Ver la conversación en grande"><img src="testimonios/t4.webp" alt="Mensaje de WhatsApp de Sara" decoding="async" width="720" height="1280" /></button>
               <div class="card__body">
                 <q>Solo quería agradecerte tu ayuda en la reunión y en estos días tras la misma. Fue super útil y me encuentro mucho más tranquila.</q>
-                <div class="who"><div class="who__av who__av--ini">S</div><div><b>Sara</b><a class="who__ig" href="https://www.instagram.com/sara_traveller/" target="_blank" rel="noopener">@sara_traveller</a><span>Ordenar sus finanzas y empezar a invertir</span></div></div>
+                <div class="who"><div><b>Sara</b><a class="who__ig" href="https://www.instagram.com/sara_traveller/" target="_blank" rel="noopener">@sara_traveller</a><span>Ordenar sus finanzas y empezar a invertir</span></div></div>
               </div>
             </article>
             <article class="card card--quote">
               <button class="ph-img ph-img--res has-img" type="button" aria-label="Ver la conversación en grande"><img src="testimonios/t5.webp" alt="Mensaje de WhatsApp de Alicia" decoding="async" width="720" height="1280" /></button>
               <div class="card__body">
                 <q>Acabo de hacer la transferencia para cancelar el préstamo del coche, que me ahogaba mes a mes. Ahora respiro.</q>
-                <div class="who"><div class="who__av who__av--ini">A</div><div><b>Alicia</b><span>Préstamo del coche cancelado y ahorro en intereses</span></div></div>
+                <div class="who"><div><b>Alicia</b><span>Préstamo del coche cancelado y ahorro en intereses</span></div></div>
               </div>
             </article>
           </div>
@@ -819,28 +828,28 @@
               <button class="ph-img ph-img--res ph-img--meet has-img" type="button" aria-label="Ver la reunión en grande" data-full="construyendo/vivienda-completa.jpg"><img src="construyendo/vivienda.jpg" alt="Reunión por videollamada con Cristina y Adrián, planificando la compra de su vivienda" decoding="async"></button>
               <div class="card__body">
                 <p class="card__build">La compra de su vivienda: cuánto necesitan para la entrada y los gastos, y una cuota que no pase del 35 % de sus ingresos.</p>
-                <div class="who"><div class="who__av who__av--ini who__av--two">CA</div><div><b>Cristina y Adrián</b><a class="who__ig" href="https://www.instagram.com/reyescristina_/" target="_blank" rel="noopener">@reyescristina_</a><span>Comprar su vivienda</span></div></div>
+                <div class="who"><div><b>Cristina y Adrián</b><a class="who__ig" href="https://www.instagram.com/reyescristina_/" target="_blank" rel="noopener">@reyescristina_</a><span>Comprar su vivienda</span></div></div>
               </div>
             </article>
             <article class="card">
               <button class="ph-img ph-img--res ph-img--meet has-img" type="button" aria-label="Ver la reunión en grande" data-full="construyendo/cartera-completa.jpg?v=2"><img src="construyendo/cartera.jpg?v=2" alt="Reunión por videollamada con Joan, ordenando su cartera de inversión" decoding="async"></button>
               <div class="card__body">
                 <p class="card__build">Ordenar la cartera en la que ya invertía: qué papel cumple cada parte y cómo encaja con sus objetivos.</p>
-                <div class="who"><div class="who__av who__av--ini">J</div><div><b>Joan</b><a class="who__ig" href="https://www.instagram.com/joanescala/" target="_blank" rel="noopener">@joanescala</a><span>Organizar su cartera</span></div></div>
+                <div class="who"><div><b>Joan</b><a class="who__ig" href="https://www.instagram.com/joanescala/" target="_blank" rel="noopener">@joanescala</a><span>Organizar su cartera</span></div></div>
               </div>
             </article>
             <article class="card">
               <button class="ph-img ph-img--res ph-img--meet has-img" type="button" aria-label="Ver la reunión en grande" data-full="construyendo/seguimiento.jpg?v=5"><img src="construyendo/seguimiento.jpg?v=5" alt="Reunión de seguimiento por videollamada con Jaime" decoding="async"></button>
               <div class="card__body">
                 <p class="card__build">Reunión de seguimiento: revisamos juntos cómo va su plan y si algo ha cambiado desde la última vez.</p>
-                <div class="who"><div class="who__av who__av--ini">J</div><div><b>Jaime</b><span>Seguimiento de su plan</span></div></div>
+                <div class="who"><div><b>Jaime</b><span>Seguimiento de su plan</span></div></div>
               </div>
             </article>
             <article class="card">
               <button class="ph-img ph-img--res ph-img--meet has-img" type="button" aria-label="Ver la reunión en grande" data-full="construyendo/rentas.jpg?v=3"><img src="construyendo/rentas.jpg?v=3" alt="Reunión por videollamada con Sarai, valorando opciones de inversión alternativa para el bloque 4" decoding="async"></button>
               <div class="card__body">
                 <p class="card__build">Valorando opciones de inversión alternativa para el bloque 4.</p>
-                <div class="who"><div class="who__av who__av--ini">S</div><div><b>Sarai</b><span>Construir sus rentas</span></div></div>
+                <div class="who"><div><b>Sarai</b><span>Construir sus rentas</span></div></div>
               </div>
             </article>
           </div>
@@ -856,13 +865,13 @@
               <button class="ph-img ph-img--story has-img" type="button" aria-label="Ver la conversación en grande"><img src="testimonios/t6.webp" alt="Mensaje de WhatsApp de un cliente" decoding="async" width="720" height="1280" /></button>
               <div class="card__body">
                 <q>No eres el típico asesor que busca beneficiarse de los inversores a su costa […] tus clientes no son un número sino que tienen nombre y apellidos.</q>
-                <div class="who"><div class="who__av who__av--ini">A</div><div><b>Adrián</b><span>Optimizar sus inversiones</span></div></div>
+                <div class="who"><div><b>Adrián</b><span>Optimizar sus inversiones</span></div></div>
               </div>
             </article>
             <article class="card card--review card--shot">
               <button class="rev__shot" type="button" aria-label="Ver la reseña en grande"><img src="testimonios/t7.webp" alt="Reseña de 5 sobre 5 en Google: Muchas gracias a Jorge por ayudarme a gestionar mis finanzas personales, muy profesional, me ha dado mucha confianza a la hora de establecer objetivos y para entrar en el mundo de la inversión." decoding="async" width="1356" height="990" /></button>
               <p class="rev__txt">Muchas gracias a Jorge por ayudarme a gestionar mis finanzas personales, muy profesional, me ha dado mucha confianza a la hora de establecer objetivos y para entrar en el mundo de la inversión.</p>
-              <div class="who"><div class="who__av who__av--ini">C</div><div><b>Carlos</b><a class="who__ig" href="https://www.instagram.com/icyhakon/" target="_blank" rel="noopener">@icyhakon</a><span>Reseña en Google</span></div></div>
+              <div class="who"><div><b>Carlos</b><a class="who__ig" href="https://www.instagram.com/icyhakon/" target="_blank" rel="noopener">@icyhakon</a><span>Reseña en Google</span></div></div>
             </article>
           </div>
           <div class="bar"><span></span></div>
@@ -903,7 +912,6 @@
   </section>
 
   <!-- 4 · MÉTODO -->
-  <div class="vista" aria-hidden="true"></div>
 
   <section class="method">
     <div class="container">
@@ -1113,47 +1121,19 @@
     })();
   </script>
   <script>
-    // fondo: opción A (marca) por defecto; opción B con ?fondo=foto. En la B, la foto se acerca al final del camino al bajar (Jorge, 16 dic. 2026)
+    // fondo de marca: el degradado y las manchas de luz suben a distinta velocidad al bajar.
+    // En navegadores sin animación ligada al scroll, lo mueve este respaldo (Jorge, 16 dic. 2026)
     (function () {
-      var foto = /[?&]fondo=foto/.test(location.search);
-      document.documentElement.classList.add(foto ? 'fondo-foto' : 'fondo-marca');
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var css = window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');
-      var max = 1, queued = false, parts = [];
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()')) return;
+      var els = [].slice.call(document.querySelectorAll('.bgm__sky, .bgm__o')), max = 1, queued = false;
+      var to = els.map(function (el) { return parseFloat(getComputedStyle(el).getPropertyValue('--to')) || 0; });
       function measure() { max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight); }
-      function tick() { queued = false; var p = Math.min(1, window.scrollY / max); parts.forEach(function (f) { f(p); }); }
-      function follow() {
-        if (reduce || css || !parts.length) return;
-        measure(); tick();
-        window.addEventListener('resize', function () { measure(); tick(); });
-        window.addEventListener('load', function () { measure(); tick(); });
-        window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(tick); } }, { passive: true });
-      }
-      if (!foto) {
-        // respaldo sin animación ligada al scroll: mueve el degradado y las manchas
-        document.querySelectorAll('.bgm__sky, .bgm__o').forEach(function (el) {
-          var to = getComputedStyle(el).getPropertyValue('--to').trim(), n = parseFloat(to);
-          parts.push(function (p) { el.style.transform = 'translate3d(0,' + (n * p).toFixed(2) + 'vh,0)'; });
-        });
-        follow();
-        return;
-      }
-      var img = document.querySelector('.walk img');
-      // foto: «árboles forestales», de Lukasz Szmigiel en Unsplash (licencia de Unsplash, uso gratuito)
-      img.src = 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=2400&q=75&auto=format';
-      var FX = 0.48, FY = 0.76; // dónde se pierde el camino en la foto
-      function place() {
-        var iw = img.naturalWidth || 2400, ih = img.naturalHeight || 1600, vw = window.innerWidth, vh = window.innerHeight;
-        // la foto se agranda lo justo para que el final del camino quede a media pantalla
-        var s = Math.max(vw / iw, vh / ih, 0.42 * vh / ((1 - FY) * ih)), dw = iw * s, dh = ih * s;
-        var ox = Math.min(0, Math.max(vw - dw, vw * 0.5 - FX * dw)), oy = Math.min(0, Math.max(vh - dh, vh * 0.58 - FY * dh));
-        img.style.cssText += ';object-fit:fill;max-width:none;max-height:none;width:' + dw.toFixed(0) + 'px;height:' + dh.toFixed(0) + 'px;left:' + ox.toFixed(0) + 'px;top:' + oy.toFixed(0) + 'px;transform-origin:' + (FX * dw).toFixed(0) + 'px ' + (FY * dh).toFixed(0) + 'px';
-      }
-      img.addEventListener('load', place); place();
-      window.addEventListener('resize', place);
-      var end = 1.5;
-      parts.push(function (p) { img.style.transform = 'scale(' + (1 + (end - 1) * p).toFixed(4) + ')'; });
-      follow();
+      function tick() { queued = false; var p = Math.min(1, window.scrollY / max); els.forEach(function (el, k) { el.style.transform = 'translate3d(0,' + (to[k] * p).toFixed(2) + 'vh,0)'; }); }
+      measure(); tick();
+      window.addEventListener('resize', function () { measure(); tick(); });
+      window.addEventListener('load', function () { measure(); tick(); });
+      window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(tick); } }, { passive: true });
     })();
   </script>
 </body>
