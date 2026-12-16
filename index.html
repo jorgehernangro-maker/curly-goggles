@@ -557,7 +557,7 @@
 
     /* ══ Camino (Jorge, 16 dic. 2026): su foto de fondo. Al bajar, la foto se acerca al final del camino, como si se caminara.
        Las secciones son hojas sobre la foto y entre ellas se ve el camino. Un solo movimiento en toda la página ══ */
-    html { background: var(--olive-deep); }
+    html { background: var(--ivory); }
     body { background: transparent; }
     .top { background: rgba(248,245,239,0.94); }
     .open { background: linear-gradient(180deg, rgba(248,245,239,0.94) 0, rgba(248,245,239,0.7) 150px, rgba(248,245,239,0) 340px); }
@@ -624,7 +624,7 @@
     /* opción A: fondo de marca. Un degradado alto que sube al bajar (crema arriba, oliva profundo al final) y manchas de luz que se mueven a distinta velocidad */
     .bgm { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--ivory); }
     .bgm > * { position: absolute; will-change: transform; }
-    .bgm__sky { left: 0; right: 0; top: 0; height: 400vh; background: linear-gradient(180deg, #F8F5EF 0%, #F6EDD5 16%, #ECF0DC 34%, #E3D7A8 54%, #C9CFA0 70%, #8E9E5E 83%, #3E5120 93%, #222D10 100%); --to: -300vh; }
+    .bgm__sky { left: 0; right: 0; top: 0; height: 400vh; background: linear-gradient(180deg, #F8F5EF 0%, #F6EDD5 22%, #ECF0DC 45%, #F0EADD 68%, #E6E9CF 85%, #EFE4C4 100%); --to: -300vh; }
     .bgm__o { border-radius: 50%; }
     .bgm__o i { position: absolute; inset: 0; border-radius: 50%; animation: float 24s ease-in-out infinite alternate; }
     .bgm__o--1 { width: 70vmax; height: 70vmax; left: -18vmax; top: -10vh; --to: -60vh; }
@@ -644,34 +644,55 @@
     }
     @media (prefers-reduced-motion: reduce) { .bgm__o i { animation: none; } }
 
-    /* ══ Fondo verde oscuro y vidrio claro delante (Jorge, 16 dic. 2026): sin huecos grandes; cada sección es un panel, también preguntas y clientes por separado ══ */
-    html, .bgm { background: var(--olive-deep); }
-    .bgm__sky { background: linear-gradient(180deg, #2C3A16 0%, #3E5120 22%, #2C3A16 45%, #34461A 68%, #222D10 100%); }
-    .bgm__o--1 i { background: radial-gradient(circle, rgba(196,160,69,0.42), rgba(196,160,69,0) 64%); }
-    .bgm__o--2 i { background: radial-gradient(circle, rgba(84,108,43,0.85), rgba(84,108,43,0) 64%); }
-    .bgm__o--3 i { background: radial-gradient(circle, rgba(217,192,122,0.32), rgba(217,192,122,0) 64%); }
-    .bgm__o--4 i { background: radial-gradient(circle, rgba(84,108,43,0.75), rgba(84,108,43,0) 64%); }
-    .top { background: rgba(34,45,16,0.45); border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .top .brand { color: var(--ivory); }
-    .top .brand i, .top p b { color: var(--gold-soft); }
-    .top p { color: rgba(248,245,239,0.7); }
-    .open h1 span { color: var(--ivory); }
-    .open h1 em { color: var(--gold-soft); }
-    .stage .frame { box-shadow: 0 40px 90px -30px rgba(0,0,0,0.6); }
-    .lead-band, .band { background: rgba(62,81,32,0.5); }
-    .lead-band { box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), inset 1px 0 0 rgba(255,255,255,0.06), inset -1px 0 0 rgba(255,255,255,0.06); }
-    .band { box-shadow: inset 1px 0 0 rgba(255,255,255,0.06), inset -1px 0 0 rgba(255,255,255,0.06), inset 0 -1px 0 rgba(255,255,255,0.06); }
-    .cal, .proof, .faq, .method { background: rgba(248,245,239,0.84); border-radius: 28px; margin-top: 24px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), inset 0 0 0 1px rgba(255,255,255,0.4), 0 30px 70px -40px rgba(0,0,0,0.6); }
-    .close { padding: 120px 0 110px; }
+    /* ══ Fondo claro y vidrio oliva oscuro delante (Jorge, 16 dic. 2026). El vídeo va como encabezado, sin panel;
+          bajo él solo la burbuja «Te explico…». Al bajar, una barra fija arriba lleva de vuelta al vídeo. ══ */
+    .lead-band, .band { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; margin-top: 0; padding-top: 0; z-index: auto; border-radius: 0; }
+    .band::before { display: none; }
+    .lead-band { padding-top: 34px; }
+    .band { padding: 26px 0 64px; color: var(--text); }
+    .band .meta, .band .meta strong { color: var(--olive-dark); }
+    .open .lead--after { display: inline-block; max-width: 560px; padding: 16px 26px; border-radius: 24px; color: var(--ivory); background: rgba(44,58,22,0.72); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 18px 40px -24px rgba(20,26,8,0.6); }
+    .lead-band .container { text-align: center; }
+    .stage .frame { box-shadow: 0 40px 80px -40px rgba(20,26,8,0.45); }
+    .cal, .proof, .faq, .method { background: rgba(44,58,22,0.74); color: var(--ivory); border-radius: 28px; margin-top: 24px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), inset 0 0 0 1px rgba(255,255,255,0.06), 0 30px 70px -40px rgba(20,26,8,0.55); }
+    .cal .h2, .proof .h2, .faq .h2, .method .h2, .row__head h3 { color: var(--ivory); }
+    .cal .h2 em, .proof .h2 em, .faq .h2 em, .method .h2 em, .row__head h3 em, .cal__aside .steps i { color: var(--gold-soft); }
+    .cal .lead, .faq .lead, .method .lead, .cal__aside .steps, .row__head small { color: rgba(248,245,239,0.8); }
+    .cal__aside .steps li { border-color: rgba(248,245,239,0.16) !important; }
+    .nav button { border-color: var(--gold-soft); color: var(--gold-soft); }
+    .bar { background: rgba(248,245,239,0.18); }
+    .bar span { background: var(--gold-soft); }
+    .blk:nth-child(1) { background: rgba(248,245,239,0.94); }
+    .blk:nth-child(2) { background: var(--olive-light); }
+    .blk:nth-child(3) { background: var(--gold-light); }
+    .blk:nth-child(4) { background: var(--gold); }
+    .blk:nth-child(3) h3 { color: var(--olive-dark); }
+    .blk:nth-child(3) p { color: var(--text); }
+    .blk:nth-child(3) .blk__n span { color: var(--gold); }
+    .blk:nth-child(4) .blk__n span { color: var(--ivory); }
+    .blk:nth-child(4) p { color: rgba(255,255,255,0.88); }
+    .close { padding: 110px 0 100px; }
+    .close .h2 { color: var(--olive-dark); text-shadow: none; }
+    .close .h2 em { color: var(--gold); }
+    /* barra para volver al vídeo */
+    .back { position: fixed; top: 12px; left: 50%; z-index: 50; display: flex; align-items: center; gap: 12px; padding: 8px 18px 8px 8px; border-radius: 999px; background: rgba(34,45,16,0.78); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); color: var(--ivory); font-size: 14px; font-weight: 500; text-decoration: none; box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 14px 34px -18px rgba(20,26,8,0.7); transform: translate(-50%, -80px); opacity: 0; transition: transform 0.35s var(--ease), opacity 0.35s var(--ease); }
+    .back.is-on { transform: translate(-50%, 0); opacity: 1; }
+    .back i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); }
+    .back svg { width: 12px; height: 12px; fill: var(--white); margin-left: 2px; }
+    .back:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .back { transition: opacity 0.2s; } }
     @media (max-width: 640px) {
       .cal, .proof, .faq, .method { border-radius: 20px; margin-top: 10px; }
-      .close { padding: 80px 0 76px; }
+      .open .lead--after { padding: 14px 18px; border-radius: 20px; }
+      .close { padding: 76px 0 72px; }
+      .back { top: 10px; font-size: 13px; }
     }
   </style>
 </head>
 <body>
   <div class="bgm" aria-hidden="true"><div class="bgm__sky"></div><div class="bgm__o bgm__o--1"><i></i></div><div class="bgm__o bgm__o--2"><i></i></div><div class="bgm__o bgm__o--3"><i></i></div><div class="bgm__o bgm__o--4"><i></i></div></div>
 
+  <a class="back" id="back" href="#top-video" aria-hidden="true" tabindex="-1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></i>Volver al vídeo</a>
   <header class="top">
     <div class="container">
       <a class="brand" href="#">Jorge <i>Hernán-Gómez Rodríguez</i></a>
@@ -685,7 +706,7 @@
       <h1><span>Ordena tu dinero</span><em>y deja de improvisar</em></h1>
     </div>
 
-    <div class="stage">
+    <div class="stage" id="top-video">
       <div class="container">
         <div class="frame is-cover">
           <div class="video">
@@ -1134,6 +1155,22 @@
       window.addEventListener('resize', function () { measure(); tick(); });
       window.addEventListener('load', function () { measure(); tick(); });
       window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(tick); } }, { passive: true });
+    })();
+  </script>
+  <script>
+    // barra «Volver al vídeo»: aparece cuando el vídeo sale de la pantalla (Jorge, 16 dic. 2026)
+    (function () {
+      var bar = document.getElementById('back'), stage = document.querySelector('.stage');
+      if (!bar || !stage || !('IntersectionObserver' in window)) return;
+      new IntersectionObserver(function (en) {
+        var on = !en[0].isIntersecting && en[0].boundingClientRect.top < 0;
+        bar.classList.toggle('is-on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); bar.tabIndex = on ? 0 : -1;
+      }).observe(stage);
+      bar.addEventListener('click', function (e) {
+        e.preventDefault();
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: Math.max(0, stage.getBoundingClientRect().top + window.scrollY - 24), behavior: reduce ? 'auto' : 'smooth' });
+      });
     })();
   </script>
 </body>
