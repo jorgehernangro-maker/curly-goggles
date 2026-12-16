@@ -570,14 +570,6 @@
     }
 
     /* ══ Formato más elaborado (Jorge, 16 dic. 2026): mosaico de testimonios, franja de frases, método contado al bajar, vídeo que crece ══ */
-    /* franja de frases de clientes que pasa despacio */
-    .ticker { background: var(--olive-dark); overflow: hidden; padding: 30px 0; border-top: 1px solid rgba(217,192,122,0.18); border-bottom: 1px solid rgba(217,192,122,0.18); }
-    .ticker__in { display: flex; width: max-content; animation: tick 60s linear infinite; }
-    .ticker span { display: flex; align-items: center; white-space: nowrap; font-family: var(--font-display); font-style: italic; font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -0.02em; color: var(--gold-soft); padding: 0 34px; }
-    .ticker span::after { content: ''; width: 7px; height: 7px; margin-left: 68px; border-radius: 50%; background: var(--gold); flex: none; }
-    @keyframes tick { to { transform: translate3d(-50%, 0, 0); } }
-    @media (hover: hover) and (pointer: fine) { .ticker:hover .ticker__in { animation-play-state: paused; } }
-
     /* el contador del método solo se ve en ordenador */
     .method__count { display: none; }
 
@@ -611,19 +603,19 @@
       .method .head .lead { margin: 18px 0 0; text-align: left; max-width: 420px; }
       .method .head::after { display: none; }
       .method__count { display: flex; align-items: baseline; flex-wrap: wrap; gap: 14px; margin-top: 46px; }
-      .method__n { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 190px; line-height: 0.8; letter-spacing: -0.05em; color: var(--gold); }
+      .method__n { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 150px; line-height: 0.8; letter-spacing: -0.05em; color: var(--gold); }
       .method__n.swap { animation: swap 520ms var(--ease) both; }
       @keyframes swap { from { opacity: 0; transform: translate3d(0, 30px, 0); } to { opacity: 1; transform: none; } }
       .method__count small { font-family: var(--font-display); font-style: italic; font-size: 22px; color: var(--gray-mid); }
       .method__bar { flex-basis: 100%; height: 2px; margin-top: 26px; background: rgba(62,81,32,0.14); border-radius: 2px; overflow: hidden; max-width: 360px; }
       .method__bar i { display: block; height: 100%; width: 100%; background: var(--gold); transform: scaleX(0.25); transform-origin: left; transition: transform 700ms var(--ease); }
       .tower, .js .tower { display: flex; flex-direction: column; align-items: stretch; gap: 18px; padding: 0; }
-      .blk, .blk:nth-child(n), .js .tower .blk, .js .tower.is-in .blk { min-height: 48vh; clip-path: none; justify-content: flex-end; padding: 44px 44px 46px; border-radius: 26px; opacity: 0.32; transform: scale(0.965); transition: opacity 600ms var(--ease), transform 700ms var(--ease); transition-delay: 0ms; }
+      .blk, .blk:nth-child(n), .js .tower .blk, .js .tower.is-in .blk { min-height: 200px; clip-path: none; justify-content: flex-end; padding: 30px 34px 32px; border-radius: 22px; opacity: 0.32; transform: scale(0.965); transition: opacity 600ms var(--ease), transform 700ms var(--ease); transition-delay: 0ms; }
       .js .tower .blk > *, .js .tower.is-in .blk > * { opacity: 1; transform: none; transition: none; }
       .blk.is-active, .js .tower .blk.is-active { opacity: 1; transform: none; }
       .blk .blk__n { display: none; }
-      .blk h3 { margin-top: 0; font-size: 44px; letter-spacing: -0.03em; }
-      .blk p { margin-top: 12px; font-size: 19px; max-width: 34ch; }
+      .blk h3 { margin-top: 0; font-size: 32px; letter-spacing: -0.03em; }
+      .blk p { margin-top: 8px; font-size: 17px; max-width: 34ch; }
     }
 
     /* vídeo: crece un poco al empezar a bajar (solo navegadores que lo soportan) */
@@ -634,34 +626,42 @@
       }
     }
     @media (prefers-reduced-motion: reduce) {
-      .ticker__in { animation: none; }
       .method__n.swap { animation: none; }
       .blk, .blk:nth-child(n) { transition: none; }
     }
 
-    /* ══ Pistachero (Jorge, 16 dic. 2026): oliva = hoja, crema = cáscara, dorado = fruto. Un tallo crece en el margen al bajar y en el cierre el árbol da su fruto ══ */
-    .vine { position: fixed; left: 22px; top: 0; width: 56px; height: 100vh; z-index: 4; pointer-events: none; display: none; }
-    @media (min-width: 1320px) { .vine { display: block; } }
-    .vine__stem { fill: none; stroke: var(--olive-mid); stroke-width: 2; stroke-linecap: round; opacity: 0.7; }
-    .vine__leaf { fill: var(--olive-mid); opacity: 0; transform: scale(0.2); transform-box: fill-box; transform-origin: center; transition: opacity 500ms var(--ease), transform 600ms var(--ease); }
-    .vine__leaf.on { opacity: 0.85; transform: none; }
-    .vine__nut { fill: var(--gold-light); stroke: var(--gold); stroke-width: 1.2; opacity: 0; transform: scale(0.2); transform-box: fill-box; transform-origin: center; transition: opacity 500ms var(--ease), transform 700ms cubic-bezier(0.34, 1.56, 0.64, 1), fill 600ms ease; }
-    .vine__nut.on { opacity: 1; transform: none; fill: var(--gold-soft); }
+    /* ══ Paisaje de fondo (Jorge, 16 dic. 2026): campos de pistacheros que se pierden en la distancia.
+       Crema = cielo, oliva = campo, dorado = sol. Al bajar, las colinas cercanas suben y el día pasa de mañana a atardecer, hasta el oliva oscuro del cierre ══ */
+    .scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; --p: 0; }
+    .scene > * { position: absolute; left: 0; right: 0; will-change: transform, opacity; }
+    .scene__sky { inset: 0; background: linear-gradient(180deg, var(--ivory) 0%, var(--ivory) 30%, var(--gold-light) 62%, var(--gold-soft) 84%, var(--gold-light) 100%); }
+    .scene__dusk { inset: 0; background: linear-gradient(180deg, var(--olive-deep) 0%, var(--olive-dark) 46%, var(--gold) 84%, var(--olive-dark) 100%); opacity: clamp(0, calc((var(--p) - 0.8) * 5), 1); }
+    .scene__sun { left: 58%; right: auto; top: 30vh; width: 30vh; height: 30vh; margin-left: -15vh; border-radius: 50%; background: radial-gradient(circle, rgba(217,192,122,0.95) 0 22%, rgba(217,192,122,0.45) 30%, rgba(217,192,122,0.12) 52%, rgba(217,192,122,0) 70%); transform: translate3d(0, calc(var(--p) * 26vh), 0) scale(calc(1 + var(--p) * 0.5)); }
+    .scene__sun::after { content: ''; position: absolute; inset: -60%; border-radius: 50%; background: radial-gradient(circle, rgba(246,237,213,0.5), rgba(246,237,213,0) 60%); animation: glow 6s ease-in-out infinite alternate; }
+    @keyframes glow { from { opacity: 0.5; } to { opacity: 1; } }
+    .scene__hill { bottom: 0; }
+    .scene__hill svg { display: block; width: 100%; height: 100%; }
+    .scene__mist { bottom: 30vh; height: 22vh; background: linear-gradient(180deg, rgba(248,245,239,0), rgba(248,245,239,0.55) 50%, rgba(248,245,239,0)); animation: mist 9s ease-in-out infinite alternate; opacity: calc(0.9 - var(--p) * 0.8); }
+    @keyframes mist { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -3vh, 0); } }
+    .scene__shade { inset: 0; background: linear-gradient(180deg, rgba(20,26,8,0) 40%, rgba(20,26,8,0.55)); opacity: clamp(0, calc((var(--p) - 0.82) * 5), 1); }
 
-    .close { padding-bottom: 0; }
-    .tree { display: block; width: min(1100px, 100%); height: auto; margin: 46px auto 0; overflow: visible; }
-    .tree__b path { fill: none; stroke: var(--gold); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0.85; transition: stroke-dashoffset 1000ms var(--ease-move); transition-delay: calc(var(--d) * 230ms); }
-    .tree__l ellipse { opacity: 0; transform: scale(0); transform-box: fill-box; transform-origin: center; transition: opacity 600ms var(--ease), transform 700ms var(--ease); transition-delay: var(--t); }
-    .tree__n ellipse { opacity: 0; transform: translateY(-6px) scale(0); transform-box: fill-box; transform-origin: top center; transition: opacity 600ms var(--ease), transform 800ms cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: var(--t); }
-    .tree__g line { stroke: var(--gold); stroke-width: 1; opacity: 0.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1400ms var(--ease); }
-    .tree.grow .tree__b path, .tree.grow .tree__g line { stroke-dashoffset: 0; }
-    .tree.grow .tree__l ellipse { opacity: var(--o, 0.9); transform: rotate(var(--r)); }
-    .tree.grow .tree__n ellipse { opacity: 1; transform: none; }
+    /* el paisaje se ve arriba, en dos "vistas" entre secciones y en el cierre; el resto de secciones lleva su fondo */
+    html { background: var(--ivory); }
+    body { background: transparent; }
+    .open { background: transparent; }
+    .open::before, .stage::after { display: none; }
+    .lead-band { background: transparent; padding-bottom: 40px; }
+    .open .lead--after { color: var(--olive-dark); font-weight: 400; }
+    .stage .frame { box-shadow: 0 50px 90px -40px rgba(20,26,8,0.55); }
+    .cal { background: var(--ivory); }
+    .vista { height: 68vh; }
+    .close { background: transparent; padding: 140px 0 160px; }
+    .close::before { display: none; }
+    .close .h2 { text-shadow: 0 2px 40px rgba(20,26,8,0.45); }
+    @media (max-width: 640px) { .vista { height: 46vh; } .close { padding: 96px 0 110px; } }
     @media (prefers-reduced-motion: reduce) {
-      .vine { display: none; }
-      .tree__b path, .tree__g line { stroke-dashoffset: 0; transition: none; }
-      .tree__l ellipse { opacity: var(--o, 0.9); transform: rotate(var(--r)); transition: none; }
-      .tree__n ellipse { opacity: 1; transform: none; transition: none; }
+      .scene__mist, .scene__sun::after { animation: none; }
+      .close { background: var(--olive-dark); }
     }
   </style>
 </head>
@@ -763,8 +763,7 @@
        Para poner una foto: dentro de .ph-img pon <img src="foto.jpg" alt=""> (y borra el texto).
        Para poner la cara en el círculo: cambia <div class="who__av"></div> por <img class="who__av" src="cara.jpg" alt="">.
        Si un carrusel tiene una sola pieza, las flechas se ocultan solas. -->
-  <!-- franja de frases de clientes, literales de sus mensajes (Jorge, 16 dic. 2026) -->
-  <div class="ticker" aria-hidden="true"><div class="ticker__in"><span>«Ya hemos firmado!!!»</span><span>«Ahora respiro.»</span><span>«Los primeros resultados ya están llegando.»</span><span>«Me encuentro mucho más tranquila.»</span><span>«Tus clientes no son un número»</span><span>«Muy profesional»</span><span>«Ya hemos firmado!!!»</span><span>«Ahora respiro.»</span><span>«Los primeros resultados ya están llegando.»</span><span>«Me encuentro mucho más tranquila.»</span><span>«Tus clientes no son un número»</span><span>«Muy profesional»</span></div></div>
+  <div class="vista" aria-hidden="true"></div>
 
   <section class="proof">
     <div class="container">
@@ -909,6 +908,8 @@
   </section>
 
   <!-- 4 · MÉTODO -->
+  <div class="vista" aria-hidden="true"></div>
+
   <section class="method">
     <div class="container">
       <div class="head">
@@ -1148,111 +1149,80 @@
     })();
   </script>
   <script>
-    // método en ordenador: el bloque del centro de la pantalla se enciende y el contador cambia (Jorge, 16 dic. 2026)
+    // método en ordenador: se enciende el bloque más cercano al centro de la pantalla y el contador cambia (Jorge, 16 dic. 2026)
     (function () {
       var blks = document.querySelectorAll('.tower .blk'), n = document.querySelector('.method__n'), bar = document.querySelector('.method__bar i');
-      if (!blks.length || !n || !('IntersectionObserver' in window)) return;
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          var i = Array.prototype.indexOf.call(blks, e.target);
-          blks.forEach(function (b, k) { b.classList.toggle('is-active', k === i); });
-          var txt = '0' + (i + 1);
-          if (n.textContent !== txt) { n.textContent = txt; n.classList.remove('swap'); void n.offsetWidth; n.classList.add('swap'); }
-          if (bar) bar.style.transform = 'scaleX(' + ((i + 1) / blks.length) + ')';
-        });
-      }, { rootMargin: '-45% 0px -45% 0px' });
-      blks.forEach(function (b) { io.observe(b); });
-      blks[0].classList.add('is-active');
+      if (!blks.length || !n) return;
+      var cur = -1, queued = false;
+      function tick() {
+        queued = false;
+        var mid = window.innerHeight / 2, best = 0, dist = Infinity;
+        for (var k = 0; k < blks.length; k++) {
+          var r = blks[k].getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid);
+          if (d < dist) { dist = d; best = k; }
+        }
+        if (best === cur) return;
+        cur = best;
+        blks.forEach(function (b, k) { b.classList.toggle('is-active', k === best); });
+        n.textContent = '0' + (best + 1); n.classList.remove('swap'); void n.offsetWidth; n.classList.add('swap');
+        if (bar) bar.style.transform = 'scaleX(' + ((best + 1) / blks.length) + ')';
+      }
+      window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(tick); } }, { passive: true });
+      tick();
     })();
   </script>
   <script>
-    // pistachero dibujado con los colores de la marca (Jorge, 16 dic. 2026)
+    // paisaje de fondo: colinas de pistacheros en capas; las cercanas se mueven más al bajar (Jorge, 16 dic. 2026)
     (function () {
       var NS = 'http://www.w3.org/2000/svg';
-      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
-      function rng(s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
-
-      // 1 · el árbol del cierre: tronco y ramas en dorado, hojas en oliva, racimos de pistachos en crema y dorado
-      var close = document.querySelector('.close .container');
-      if (close) {
-        var r = rng(11), W = 1100, H = 620;
-        var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, 'class': 'tree', 'aria-hidden': 'true', focusable: 'false' });
-        var gG = el('g', { 'class': 'tree__g' }, svg), gB = el('g', { 'class': 'tree__b' }, svg), gL = el('g', { 'class': 'tree__l' }, svg), gN = el('g', { 'class': 'tree__n' }, svg);
-        el('line', { x1: 140, y1: H - 2, x2: W - 140, y2: H - 2, pathLength: 1 }, gG);
-        var leafCols = ['#546C2B', '#C4A045', '#ECF0DC'];
-        function leafs(x, y, ang, d) {
-          var n = d >= 5 ? 5 : 3;
-          for (var i = 0; i < n; i++) {
-            var a = ang + (r() - 0.5) * 2.6, dist = 8 + r() * 20;
-            var c = leafCols[r() < 0.12 ? 2 : (r() < 0.5 ? 0 : 1)];
-            el('ellipse', { cx: (x + Math.cos(a) * dist).toFixed(1), cy: (y + Math.sin(a) * dist).toFixed(1), rx: (11 + r() * 6).toFixed(1), ry: (3.8 + r() * 2).toFixed(1), fill: c,
-              style: '--r:' + (a * 57.3).toFixed(0) + 'deg;--t:' + (d * 230 + 500 + r() * 500).toFixed(0) + 'ms;--o:' + (c === '#ECF0DC' ? 0.3 : (c === '#C4A045' ? 0.55 : 0.95)) }, gL);
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var scene = document.createElement('div');
+      scene.className = 'scene'; scene.setAttribute('aria-hidden', 'true');
+      scene.innerHTML = '<div class="scene__sky"></div><div class="scene__dusk"></div><div class="scene__sun"></div>';
+      // de lejos a cerca: altura (en % de pantalla), color, opacidad, cuánto sube al bajar, árboles
+      var layers = [
+        [62, '#ECF0DC', 0.9, 20, 0], [54, '#546C2B', 0.28, 45, 0], [46, '#546C2B', 0.5, 80, 0],
+        [38, '#546C2B', 0.85, 120, 26], [30, '#3E5120', 1, 175, 18], [21, '#2C3A16', 1, 240, 12]
+      ];
+      var W = 1600, H = 500;
+      layers.forEach(function (L, i) {
+        var box = document.createElement('div');
+        box.className = 'scene__hill';
+        box.style.height = L[0] + 'vh';
+        box.style.transform = 'translate3d(0, calc((1 - var(--p)) * ' + L[3] + 'px), 0)';
+        var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, preserveAspectRatio: 'xMidYMin slice' }, box);
+        var ph = 1.3 * i + 0.7, amp = 26 + i * 6, f1 = 0.0021 + i * 0.0003, f2 = 0.0057 - i * 0.0002;
+        function y(x) { return 70 + Math.sin(x * f1 + ph) * amp + Math.sin(x * f2 + ph * 2.1) * amp * 0.45; }
+        var d = 'M0 ' + H;
+        for (var x = 0; x <= W; x += 20) d += 'L' + x + ' ' + y(x).toFixed(1);
+        d += 'L' + W + ' ' + H + 'Z';
+        el('path', { d: d, fill: L[1], 'fill-opacity': L[2] }, svg);
+        // filas de pistacheros en las colinas cercanas: copas redondas un poco más oscuras
+        if (L[4]) {
+          var g = el('g', { fill: i >= 4 ? '#222D10' : '#3E5120', 'fill-opacity': i >= 4 ? 0.45 : 0.35 }, svg);
+          for (var row = 0; row < 4; row++) {
+            for (var tx = (row % 2) * L[4] * 1.1; tx <= W; tx += L[4] * 2.2) {
+              var ty = y(tx) + 14 + row * L[4] * 1.15, rr = L[4] * (0.32 + row * 0.07);
+              el('ellipse', { cx: tx.toFixed(0), cy: ty.toFixed(0), rx: (rr * 1.35).toFixed(1), ry: rr.toFixed(1) }, g);
+            }
           }
         }
-        function cluster(x, y) {
-          var n = 5 + Math.floor(r() * 3), t = 2100 + r() * 900;
-          for (var i = 0; i < n; i++) {
-            var o = [[0, 0], [-8, 7], [8, 6], [-1, 13], [-7, 19], [7, 18], [0, 25]][i];
-            el('ellipse', { cx: (x + o[0] + (r() - 0.5) * 2.5).toFixed(1), cy: (y + 8 + o[1] + (r() - 0.5) * 2).toFixed(1), rx: 4.6, ry: 6,
-              fill: ['#D9C07A', '#C4A045', '#F6EDD5', '#D9C07A'][Math.floor(r() * 4)], stroke: '#A8872A', 'stroke-width': 0.8, style: '--t:' + (t + i * 60).toFixed(0) + 'ms' }, gN);
-          }
-        }
-        function branch(x, y, ang, len, w, d) {
-          var x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len, b = (r() - 0.5) * len * (d === 0 ? 0.08 : 0.35);
-          var mx = (x + x2) / 2 + Math.cos(ang + 1.57) * b, my = (y + y2) / 2 + Math.sin(ang + 1.57) * b;
-          el('path', { d: 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1), 'stroke-width': w.toFixed(1), pathLength: 1, style: '--d:' + d }, gB);
-          if (d >= 5) { leafs(x2, y2, ang, d); if (r() < 0.32) cluster(x2, y2); return; }
-          var kids = d === 0 ? 3 : 2 + (r() < 0.3 ? 1 : 0);
-          for (var i = 0; i < kids; i++) {
-            var a = ang + (i - (kids - 1) / 2) * (d === 0 ? 0.62 : 0.5 + r() * 0.22) + (r() - 0.5) * 0.2;
-            a = Math.max(-Math.PI + 0.15, Math.min(-0.15, a));
-            branch(x2, y2, a, len * (0.76 + r() * 0.1), Math.max(w * 0.64, 1.1), d + 1);
-          }
-          if (d >= 3) leafs(x2, y2, ang, d);
-        }
-        branch(W / 2, H, -Math.PI / 2, 140, 18, 0);
-        close.appendChild(svg);
-        if (reduce || !('IntersectionObserver' in window)) svg.classList.add('grow');
-        else {
-          var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { svg.classList.add('grow'); io.disconnect(); } }); }, { threshold: 0.25 });
-          io.observe(svg);
-        }
-      }
-
-      // 2 · el tallo del margen: crece al bajar; brota una hoja cada poco y un pistacho por cada bloque del método
+        scene.appendChild(box);
+        if (i === 2) { var mist = document.createElement('div'); mist.className = 'scene__mist'; scene.appendChild(mist); }
+      });
+      var shade = document.createElement('div'); shade.className = 'scene__shade'; scene.appendChild(shade);
+      document.body.insertBefore(scene, document.body.firstChild);
       if (reduce) return;
-      var vine = el('svg', { 'class': 'vine', 'aria-hidden': 'true', focusable: 'false' }), stem, items = [];
-      document.body.appendChild(vine);
-      function build() {
-        while (vine.firstChild) vine.removeChild(vine.firstChild);
-        items = [];
-        var h = window.innerHeight, d = 'M28 0', s = rng(5);
-        vine.setAttribute('viewBox', '0 0 56 ' + h);
-        for (var y = 0; y <= h; y += 12) d += 'L' + (28 + Math.sin(y / 70) * 7).toFixed(1) + ' ' + y;
-        stem = el('path', { d: d, 'class': 'vine__stem', pathLength: 1 }, vine);
-        stem.style.strokeDasharray = 1;
-        for (var k = 1, side = 1; k * 58 < h; k++, side = -side) {
-          var yy = k * 58, xx = 28 + Math.sin(yy / 70) * 7;
-          items.push({ at: yy / h, e: el('ellipse', { cx: (xx + side * 9).toFixed(1), cy: yy, rx: 9, ry: 3.6, 'class': 'vine__leaf', transform: 'rotate(' + (side * -30) + ' ' + (xx + side * 9).toFixed(1) + ' ' + yy + ')' }, vine) });
-        }
-        [0.25, 0.5, 0.75, 0.97].forEach(function (p, i) {
-          var yy = p * h, xx = 28 + Math.sin(yy / 70) * 7 + (i % 2 ? -6 : 6);
-          items.push({ at: p, e: el('ellipse', { cx: xx.toFixed(1), cy: (yy + 6).toFixed(1), rx: 4.6, ry: 6, 'class': 'vine__nut' }, vine) });
-        });
-        tick();
-      }
       var queued = false;
       function tick() {
         queued = false;
-        var max = document.documentElement.scrollHeight - window.innerHeight, p = max > 0 ? Math.min(1, window.scrollY / max) : 1;
-        stem.style.strokeDashoffset = (1 - p).toFixed(4);
-        for (var i = 0; i < items.length; i++) items[i].e.classList.toggle('on', items[i].at <= p + 0.001);
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        scene.style.setProperty('--p', (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0).toFixed(4));
       }
       window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(tick); } }, { passive: true });
-      window.addEventListener('resize', build);
-      build();
+      window.addEventListener('resize', tick);
+      tick();
     })();
   </script>
 </body>
