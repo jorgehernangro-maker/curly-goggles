@@ -815,6 +815,19 @@
       @keyframes tabs-pulso { 0%, 100% { box-shadow: inset 0 1px 2px rgba(0,0,0,0.25), 0 0 0 0 rgba(217,192,122,0.6); } 40% { box-shadow: inset 0 1px 2px rgba(0,0,0,0.25), 0 0 0 14px rgba(217,192,122,0); } }
       .ptabs::after { background: linear-gradient(100deg, transparent 30%, rgba(246,237,213,0.5) 50%, transparent 70%) no-repeat; background-size: 220% 100%; background-position: 120% 0; }
     }
+    /* ══ 17 dic. 2026 (Jorge): vidrio más oscuro, escalera vertical en móvil, pestañas en una fila ══ */
+    .cal, .proof, .faq, .method { background: linear-gradient(155deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 30%, rgba(255,255,255,0) 60%), linear-gradient(180deg, rgba(44,58,22,0.82), rgba(34,45,16,0.88)); }
+    .open .lead--after, .back { background: linear-gradient(155deg, rgba(255,255,255,0.18), rgba(255,255,255,0) 50%), rgba(34,45,16,0.88); }
+    @media (max-width: 640px) {
+      /* escalera vertical: cada peldaño más ancho que el anterior, todos apoyados a la izquierda */
+      .blk, .blk:nth-child(n) { margin-left: 0; border-radius: 16px; }
+      .blk:nth-child(1) { width: 58%; }
+      .blk:nth-child(2) { width: 72%; }
+      .blk:nth-child(3) { width: 86%; }
+      .blk:nth-child(4) { width: 100%; }
+      .ptabs { flex-wrap: nowrap; width: 100%; border-radius: 999px; gap: 2px; }
+      .ptabs button { flex: 1 1 0; padding: 9px 4px; font-size: 13px; white-space: nowrap; }
+    }
   </style>
 </head>
 <body>
@@ -925,9 +938,9 @@
         <h2 class="h2">Lo que dicen <em>los clientes</em></h2>
       </div>
       <div class="ptabs" role="tablist" aria-label="Lo que dicen los clientes">
-        <button type="button" role="tab" class="is-on" aria-selected="true" data-row="row--wins">Objetivos cumplidos</button>
-        <button type="button" role="tab" aria-selected="false" data-row="row--build">Estamos construyendo</button>
-        <button type="button" role="tab" aria-selected="false" data-row="row--notes">Me escriben</button>
+        <button type="button" role="tab" class="is-on" aria-selected="true" data-row="row--wins">Objetivos</button>
+        <button type="button" role="tab" aria-selected="false" data-row="row--build">Construyendo</button>
+        <button type="button" role="tab" aria-selected="false" data-row="row--notes">Opiniones</button>
       </div>
         <div class="row carousel row--wins">
           <div class="row__head">
@@ -1072,7 +1085,7 @@
     <div class="container">
       <div class="head">
         <h2 class="h2">El método de los <em>4 bloques</em></h2>
-        <p class="lead">El orden importa. Saltarse un bloque es la razón más común por la que la gente se atasca.</p>
+        <p class="lead">El orden importa. Saltarse un bloque es la causa por la que la gente acaba no logrando sus objetivos.</p>
       </div>
       <ol class="tower">
         <li class="blk"><div class="blk__n"><span>01</span></div><h3>Seguridad</h3><p>Colchón de emergencia y deudas bajo control.</p></li>
