@@ -828,6 +828,21 @@
       .ptabs { flex-wrap: nowrap; width: 100%; border-radius: 999px; gap: 2px; }
       .ptabs button { flex: 1 1 0; padding: 9px 4px; font-size: 13px; white-space: nowrap; }
     }
+    /* 17 dic. 2026 (Jorge): menos aire en los títulos de los paneles en móvil */
+    @media (max-width: 640px) {
+      .proof, .faq { padding-top: 30px; padding-bottom: 34px; }
+      .method { padding-top: 30px; padding-bottom: 34px; }
+      .cal { padding-top: 26px; }
+      .faq .head, .method .head { margin-bottom: 20px; }
+      .faq .lead, .method .lead { margin-top: 8px; }
+      .ptabs { margin-top: 14px; margin-bottom: 14px; }
+    }
+    /* 17 dic. 2026 (Jorge): un poco menos de aire también en ordenador */
+    @media (min-width: 641px) {
+      .proof, .faq { padding-top: 60px; padding-bottom: 64px; }
+      .method { padding-top: 56px; padding-bottom: 64px; }
+      .faq .head, .method .head { margin-bottom: 32px; }
+    }
   </style>
 </head>
 <body>
