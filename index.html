@@ -763,6 +763,58 @@
     .cue i { display: block; width: 14px; height: 14px; }
     .cue svg { width: 14px; height: 14px; fill: none; stroke: var(--gold); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
     @media (min-width: 900px) { .cue { left: auto; right: 28px; bottom: 28px; transform: translateY(12px); } .cue.is-on { transform: none; } }
+    /* ══ Ajustes 17 dic. 2026 (Jorge): bloques separados, animaciones más visibles, cita compacta, vidrio oliva ══ */
+    /* vidrio oliva, más transparente y con reflejo */
+    .bgm__o { opacity: 1; }
+    .cal, .proof, .faq, .method { background: linear-gradient(155deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 30%, rgba(255,255,255,0) 60%), linear-gradient(180deg, rgba(84,108,43,0.70), rgba(62,81,32,0.78)); -webkit-backdrop-filter: blur(36px) saturate(2); backdrop-filter: blur(36px) saturate(2); border: 1px solid rgba(255,255,255,0.32); box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), inset 0 0 0 1px rgba(255,255,255,0.06), inset 0 -18px 40px -30px rgba(255,255,255,0.25), 0 30px 70px -38px rgba(34,45,16,0.55); }
+    .open .lead--after, .back { background: linear-gradient(155deg, rgba(255,255,255,0.24), rgba(255,255,255,0) 50%), rgba(62,81,32,0.82); border: 1px solid rgba(255,255,255,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 16px 36px -20px rgba(34,45,16,0.6); }
+    /* tarjeta grande de Elena y José: crema dorado para que se distinga del vidrio */
+    @media (min-width: 1000px) {
+      .row--wins .card:first-child { background: var(--gold-light); border-color: var(--gold-light); }
+      .row--wins .card:first-child q { color: var(--olive-dark); }
+      .row--wins .card:first-child q::before { color: var(--gold); }
+      .row--wins .card:first-child .who b { color: var(--olive-dark); }
+      .row--wins .card:first-child .who span { color: var(--gray-mid); }
+    }
+    /* escalera con aire entre peldaños */
+    .tower { gap: 12px; }
+    .blk, .blk:nth-child(n) { border-radius: 16px; box-shadow: 0 14px 30px -22px rgba(20,26,8,0.6); }
+    @media (max-width: 640px) {
+      .tower { gap: 10px; }
+      .blk, .blk:nth-child(n) { border-radius: 16px; }
+    }
+    /* cita compacta: texto arriba en una línea, calendario entero debajo sin barra de desplazamiento */
+    .cal { padding: 48px 0 40px; }
+    .cal__wrap { grid-template-columns: 1fr; gap: 22px; max-width: 1040px; }
+    .cal__aside { position: static; padding-top: 0; text-align: center; }
+    .cal__aside .h2 { font-size: clamp(28px, 3vw, 36px); }
+    .cal__aside .lead { margin: 8px auto 0; text-align: center; font-size: 15.5px; }
+    .cal__aside .steps { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin-top: 16px; font-size: 14px; }
+    .cal__aside .steps li, .cal__aside .steps li:last-child { width: auto; padding: 0; border: 0; gap: 10px; }
+    .cal__aside .steps i { width: 26px; height: 26px; font-size: 14px; }
+    .cal__embed iframe { height: var(--cal-h, 870px); }
+    @media (max-width: 640px) {
+      .cal { padding: 34px 0 20px; }
+      .cal__aside .steps { flex-direction: column; align-items: center; gap: 6px; }
+      .cal__embed iframe { height: var(--cal-h-m, 1430px); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      /* aviso para bajar, más visible */
+      .cue { font-size: 14px; padding: 12px 20px 10px; background: rgba(62,81,32,0.88); color: var(--ivory); border-color: rgba(255,255,255,0.3); }
+      .cue svg { stroke: var(--gold-soft); width: 20px; height: 20px; }
+      .cue i { width: 20px; height: 20px; animation: baja 1.2s var(--ease) infinite; }
+      .cue.is-on { animation: cue-pulso 2.4s var(--ease) infinite; }
+      @keyframes baja { 0%, 100% { transform: translateY(-2px); opacity: 1; } 50% { transform: translateY(10px); opacity: 0.4; } }
+      @keyframes cue-pulso { 0%, 100% { box-shadow: 0 0 0 0 rgba(168,135,42,0.55), 0 12px 30px -16px rgba(20,26,8,0.5); } 60% { box-shadow: 0 0 0 16px rgba(168,135,42,0), 0 12px 30px -16px rgba(20,26,8,0.5); } }
+      /* pestañas: invitan a pasar, más fuerte y sin parar hasta que se pulse */
+      .ptabs.invite button:not(.is-on) { animation: llama 3s var(--ease) infinite; }
+      .ptabs.invite button:not(.is-on) ~ button:not(.is-on) { animation-delay: 0.45s; }
+      .ptabs.invite::after { animation: brillo 3s var(--ease) infinite; }
+      .ptabs.invite { animation: tabs-pulso 3s var(--ease) infinite; }
+      @keyframes llama { 0%, 100% { background: transparent; transform: none; } 12% { background: rgba(217,192,122,0.55); color: var(--white); transform: translateX(6px) scale(1.06); } 24% { transform: translateX(-2px) scale(1); } 34% { background: transparent; transform: none; } }
+      @keyframes tabs-pulso { 0%, 100% { box-shadow: inset 0 1px 2px rgba(0,0,0,0.25), 0 0 0 0 rgba(217,192,122,0.6); } 40% { box-shadow: inset 0 1px 2px rgba(0,0,0,0.25), 0 0 0 14px rgba(217,192,122,0); } }
+      .ptabs::after { background: linear-gradient(100deg, transparent 30%, rgba(246,237,213,0.5) 50%, transparent 70%) no-repeat; background-size: 220% 100%; background-position: 120% 0; }
+    }
   </style>
 </head>
 <body>
@@ -1284,7 +1336,7 @@
           tabs.classList.add('invite'); io.disconnect();
         }, { threshold: 1 });
         io.observe(tabs);
-        tabs.addEventListener('click', function () { tabs.classList.remove('invite'); });
+        tabs.addEventListener('click', function () { tabs.classList.remove('invite'); clearTimeout(tabs._t); tabs._t = setTimeout(function () { tabs.classList.add('invite'); }, 12000); });
       }
     })();
   </script>
