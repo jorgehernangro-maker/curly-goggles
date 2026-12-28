@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.json">
 <link rel="icon" href="icono-192.png">
 <link rel="apple-touch-icon" href="icono-192.png">
 <style>
@@ -45,6 +45,7 @@ input[type=range]{width:140px;accent-color:var(--acc)}
 <body>
 <section id="edit">
   <h1>Teleprompter</h1>
+  <div id="ins" hidden><button id="insb" class="main">Instalar en este móvil</button> <p id="inst"></p></div>
   <p>Pega el guion, ajusta velocidad y tamaño, y pulsa Empezar. Toca la pantalla para pausar o seguir. El texto se guarda en este navegador.</p>
   <textarea id="txt" placeholder="Pega aquí el guion…"></textarea>
   <div class="row">
@@ -186,6 +187,15 @@ $('pip').addEventListener('click',async()=>{
   }catch(e){fst.textContent='Aquí no se puede abrir la ventana flotante. Abre esta página directamente en Safari y vuelve a probar.'}
 });
 }
+</script>
+<script>
+{let ev=null;const d=document.getElementById('ins'),b=document.getElementById('insb'),t=document.getElementById('inst');
+const app=()=>matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches&&!document.fullscreenElement;
+if(!app()&&/Android/i.test(navigator.userAgent)){d.hidden=false}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;d.hidden=false});
+b.addEventListener('click',async()=>{if(!ev){t.textContent='Este navegador todavía no deja instalarla desde aquí. Espera unos segundos y vuelve a pulsar, o usa el menú ⋮ de Chrome.';return}
+t.textContent='Acepta el aviso de Chrome.';ev.prompt();const c=await ev.userChoice;ev=null;t.textContent=c.outcome==='accepted'?'Instalando. Puede tardar un minuto; no cierres Chrome.':'Instalación cancelada.'});
+addEventListener('appinstalled',()=>{t.textContent='Instalada. Busca el icono «Teleprompter» en tus aplicaciones.';b.hidden=true})}
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});</script>
 </body>
