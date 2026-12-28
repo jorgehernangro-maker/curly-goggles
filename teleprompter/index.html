@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Teleprompter</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-192.png">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--mute:#9a9a9a;--acc:#c9a227;--pan:#141414;--line:#2a2a2a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:var(--pan);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer}
+button.main{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#edit{height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+h1{margin:0;font-size:32px;line-height:1.05}
+#edit p{margin:0;color:var(--mute);font-size:14px}
+#txt{flex:1;min-height:35vh;width:100%;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:17px;line-height:1.5;resize:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row label{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
+input[type=range]{width:140px;accent-color:var(--acc)}
+#play{position:fixed;inset:0;display:none;background:#000}
+#play.on{display:block}
+#view{position:absolute;inset:0;overflow:hidden}
+#scroll{padding:45vh 7vw 80vh;font-weight:600;line-height:1.35;white-space:pre-wrap;will-change:transform}
+#play.mir #view{transform:scaleX(-1)}
+#guide{position:absolute;left:0;right:0;top:30vh;height:0;border-top:2px solid var(--acc);opacity:.45;pointer-events:none}
+#bar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.85) 30%);transition:opacity .3s}
+#play.run #bar{opacity:0}
+#play.run.show #bar{opacity:1}
+#bar button{min-width:44px}
+#cd{position:absolute;inset:0;display:none;place-items:center;font-size:30vw;font-weight:800;color:var(--acc);pointer-events:none}
+#cd.on{display:grid}
+#info{position:absolute;top:calc(8px + env(safe-area-inset-top));right:12px;color:var(--mute);font-size:13px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#bar{transition:none}}
+</style>
+</head>
+<body>
+<section id="edit">
+  <h1>Teleprompter</h1>
+  <p>Pega el guion, ajusta velocidad y tamaño, y pulsa Empezar. Toca la pantalla para pausar o seguir. El texto se guarda en este navegador.</p>
+  <textarea id="txt" placeholder="Pega aquí el guion…"></textarea>
+  <div class="row">
+    <label>Velocidad <input id="spd" type="range" min="1" max="20" value="6"></label>
+    <label>Letra <input id="sz" type="range" min="24" max="90" value="44"></label>
+    <label><input id="mir" type="checkbox"> Espejo</label>
+    <label><input id="cnt" type="checkbox" checked> Cuenta atrás 3 s</label>
+  </div>
+  <div class="row">
+    <button id="go" class="main">Empezar</button>
+    <button id="clr">Borrar texto</button>
+    <button id="mk">Preparar ventana flotante</button>
+  </div>
+  <div id="flo" hidden>
+    <p id="fst"></p>
+    <div class="row"><button id="pip" class="main" hidden>Abrir ventana flotante</button></div>
+    <video id="vid" playsinline muted style="width:160px;border-radius:8px;border:1px solid var(--line)"></video>
+  </div>
+  <p>Ventana flotante: prepara un vídeo con el texto subiendo (tarda lo que dura el guion; no cambies de app mientras). Luego pulsa «Abrir ventana flotante», abre la Cámara y la ventanita se queda encima. Se pausa con el botón de la propia ventanita.</p>
+</section>
+<canvas id="cv" width="720" height="960" hidden></canvas>
+
+<section id="play" aria-label="Lectura">
+  <div id="view"><div id="scroll"></div></div>
+  <div id="guide"></div>
+  <div id="info"></div>
+  <div id="cd"></div>
+  <div id="bar">
+    <button id="back" aria-label="Volver al texto">Salir</button>
+    <button id="top" aria-label="Volver al principio">Inicio</button>
+    <button id="rew" aria-label="Retroceder">−5 s</button>
+    <button id="slow" aria-label="Más lento">−</button>
+    <button id="pp" class="main">Pausa</button>
+    <button id="fast" aria-label="Más rápido">+</button>
+    <button id="smaller" aria-label="Letra más pequeña">A−</button>
+    <button id="bigger" aria-label="Letra más grande">A+</button>
+  </div>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const K='tp-jorge-v1';
+let st={t:'',s:6,z:44,m:false,c:true};
+try{Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+$('txt').value=st.t;$('spd').value=st.s;$('sz').value=st.z;$('mir').checked=st.m;$('cnt').checked=st.c;
+$('txt').addEventListener('input',e=>{st.t=e.target.value;save()});
+$('spd').addEventListener('input',e=>{st.s=+e.target.value;save()});
+$('sz').addEventListener('input',e=>{st.z=+e.target.value;save()});
+$('mir').addEventListener('change',e=>{st.m=e.target.checked;save()});
+$('cnt').addEventListener('change',e=>{st.c=e.target.checked;save()});
+$('clr').addEventListener('click',()=>{$('txt').value='';st.t='';save();$('txt').focus()});
+
+const play=$('play'),sc=$('scroll'),view=$('view');
+let y=0,run=false,last=0,raf=0,lock=null,hideT=0;
+const max=()=>Math.max(0,sc.scrollHeight-view.clientHeight*0.55);
+const pxs=()=>st.s*st.z*0.09;
+const draw=()=>{sc.style.transform=`translateY(${-y}px)`;$('info').textContent=`Vel. ${st.s} · Letra ${st.z}`};
+const tick=t=>{if(!run)return;const dt=last?(t-last)/1000:0;last=t;y=Math.min(max(),y+pxs()*dt);draw();if(y>=max()){setRun(false);return}raf=requestAnimationFrame(tick)};
+async function wake(on){try{if(on&&'wakeLock'in navigator){lock=await navigator.wakeLock.request('screen')}else if(!on&&lock){await lock.release();lock=null}}catch(e){}}
+function setRun(on){run=on;play.classList.toggle('run',on);$('pp').textContent=on?'Pausa':'Seguir';cancelAnimationFrame(raf);last=0;if(on)raf=requestAnimationFrame(tick);wake(on)}
+function flash(){play.classList.add('show');clearTimeout(hideT);hideT=setTimeout(()=>play.classList.remove('show'),2500)}
+function countdown(n,done){const c=$('cd');if(n<=0){c.classList.remove('on');done();return}c.textContent=n;c.classList.add('on');setTimeout(()=>countdown(n-1,done),1000)}
+function start(){
+  const t=$('txt').value.trim();if(!t){$('txt').focus();return}
+  sc.textContent=t;sc.style.fontSize=st.z+'px';play.classList.toggle('mir',st.m);
+  $('edit').style.display='none';play.classList.add('on');y=0;draw();
+  try{play.requestFullscreen?.().catch(()=>{})}catch(e){}
+  if(st.c)countdown(3,()=>setRun(true));else setRun(true);
+}
+function stop(){setRun(false);play.classList.remove('on','show');$('edit').style.display='flex';try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
+const size=d=>{st.z=Math.max(24,Math.min(90,st.z+d));sc.style.fontSize=st.z+'px';$('sz').value=st.z;save();draw()};
+const speed=d=>{st.s=Math.max(1,Math.min(20,st.s+d));$('spd').value=st.s;save();draw()};
+$('go').addEventListener('click',start);
+$('back').addEventListener('click',e=>{e.stopPropagation();stop()});
+$('top').addEventListener('click',e=>{e.stopPropagation();y=0;draw()});
+$('rew').addEventListener('click',e=>{e.stopPropagation();y=Math.max(0,y-pxs()*5);draw()});
+$('slow').addEventListener('click',e=>{e.stopPropagation();speed(-1)});
+$('fast').addEventListener('click',e=>{e.stopPropagation();speed(1)});
+$('smaller').addEventListener('click',e=>{e.stopPropagation();size(-4)});
+$('bigger').addEventListener('click',e=>{e.stopPropagation();size(4)});
+$('pp').addEventListener('click',e=>{e.stopPropagation();setRun(!run);flash()});
+$('bar').addEventListener('click',e=>{e.stopPropagation();flash()});
+view.addEventListener('click',()=>{if($('cd').classList.contains('on'))return;setRun(!run);flash()});
+let ty=null;
+view.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
+view.addEventListener('touchmove',e=>{if(ty==null||run)return;const ny=e.touches[0].clientY;y=Math.max(0,Math.min(max(),y+(ty-ny)));ty=ny;draw()},{passive:true});
+view.addEventListener('wheel',e=>{if(run)return;y=Math.max(0,Math.min(max(),y+e.deltaY));draw()},{passive:true});
+addEventListener('keydown',e=>{if(!play.classList.contains('on'))return;
+  if(e.key===' '){e.preventDefault();setRun(!run)}
+  else if(e.key==='ArrowUp'){speed(1)}else if(e.key==='ArrowDown'){speed(-1)}
+  else if(e.key==='ArrowLeft'){y=Math.max(0,y-pxs()*5);draw()}
+  else if(e.key==='Escape'){stop()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&run)wake(true)});
+
+// Ventana flotante: se graba un vídeo del texto subiendo y se reproduce en imagen dentro de imagen
+const cv=$('cv'),cx=cv.getContext('2d'),vid=$('vid'),fst=$('fst');
+let busy=false,url='';
+function wrap(t,w){const out=[];for(const para of t.split('\n')){if(!para.trim()){out.push('');continue}let line='';for(const word of para.split(/\s+/)){const tr=line?line+' '+word:word;if(cx.measureText(tr).width>w&&line){out.push(line);line=word}else line=tr}out.push(line)}return out}
+function frame(lines,fs,lh,yy,note){
+  cx.save();cx.fillStyle='#000';cx.fillRect(0,0,cv.width,cv.height);
+  if(st.m){cx.translate(cv.width,0);cx.scale(-1,1)}
+  cx.fillStyle='#fff';cx.font=`600 ${fs}px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif`;cx.textBaseline='top';
+  const top=cv.height*0.35-yy;
+  lines.forEach((l,i)=>{const py=top+i*lh;if(py>-lh&&py<cv.height)cx.fillText(l,40,py)});
+  cx.restore();
+  cx.strokeStyle='rgba(201,162,39,.5)';cx.lineWidth=3;cx.beginPath();cx.moveTo(0,cv.height*0.3);cx.lineTo(cv.width,cv.height*0.3);cx.stroke();
+  if(note){cx.fillStyle='#c9a227';cx.font='800 300px -apple-system,Arial,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(note,cv.width/2,cv.height/2);cx.textAlign='start'}
+}
+$('mk').addEventListener('click',()=>{
+  if(busy)return;const t=$('txt').value.trim();if(!t){$('txt').focus();return}
+  if(!cv.captureStream||!window.MediaRecorder){$('flo').hidden=false;fst.textContent='Este navegador no permite preparar la ventana flotante. Ábrelo en Safari.';return}
+  busy=true;$('flo').hidden=false;$('pip').hidden=true;
+  const fs=Math.round(st.z*1.6),lh=Math.round(fs*1.3);
+  cx.font=`600 ${fs}px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif`;
+  const lines=wrap(t,cv.width-80),total=lines.length*lh,v=pxs()*1.6,lead=3;
+  const dur=lead+(total+cv.height*0.1)/v;
+  const types=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'];
+  const mt=types.find(x=>MediaRecorder.isTypeSupported?.(x))||'';
+  const stream=cv.captureStream(30);let rec;
+  try{rec=new MediaRecorder(stream,mt?{mimeType:mt,videoBitsPerSecond:2500000}:{})}catch(e){fst.textContent='No se ha podido preparar el vídeo en este navegador.';busy=false;return}
+  const parts=[];rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
+  rec.onstop=()=>{if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(parts,{type:rec.mimeType||mt||'video/mp4'}));vid.src=url;vid.loop=false;busy=false;fst.textContent='Listo. Pulsa «Abrir ventana flotante» y después abre la Cámara.';$('pip').hidden=false};
+  rec.start(1000);const t0=performance.now();
+  const step=now=>{const s=(now-t0)/1000;
+    if(s<lead){frame(lines,fs,lh,0,String(Math.ceil(lead-s)))}else{frame(lines,fs,lh,(s-lead)*v,'')}
+    fst.textContent=`Preparando… faltan ${Math.max(0,Math.ceil(dur-s))} s. No cambies de app.`;
+    if(s<dur)requestAnimationFrame(step);else{frame(lines,fs,lh,total,'');setTimeout(()=>rec.stop(),300)}};
+  requestAnimationFrame(step);
+});
+$('pip').addEventListener('click',async()=>{
+  try{vid.currentTime=0;await vid.play()}catch(e){}
+  try{
+    if(vid.requestPictureInPicture&&document.pictureInPictureEnabled!==false){await vid.requestPictureInPicture()}
+    else if(vid.webkitSupportsPresentationMode&&vid.webkitSupportsPresentationMode('picture-in-picture')){vid.webkitSetPresentationMode('picture-in-picture')}
+    else throw 0;
+    fst.textContent='Ventana flotante abierta. Ahora abre la Cámara.';
+  }catch(e){fst.textContent='Aquí no se puede abrir la ventana flotante. Abre esta página directamente en Safari y vuelve a probar.'}
+});
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});</script>
+</body>
+</html>
