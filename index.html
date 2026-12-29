@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Ordena tu dinero en 4 bloques y deja de improvisar con tu sueldo. Mira el vídeo y reserva tu llamada de diagnóstico." />
+  <meta name="description" content="Construye tu salud financiera con el sistema de 3 pilares y deja de improvisar con tu sueldo. Mira el vídeo y reserva tu llamada de diagnóstico." />
   <meta name="theme-color" content="#F8F5EF" />
-  <title>Ordena tu dinero en 4 bloques · Jorge Hernán-Gómez Rodríguez</title>
+  <title>El sistema de los 3 pilares · Jorge Hernán-Gómez Rodríguez</title>
   <style>
     :root {
       --white: #FFFFFF; --ivory: #F8F5EF; --sand: #F0EADD; --ink: #0A0A0B;
@@ -845,6 +845,34 @@
     }
     /* 17 dic. 2026 (Jorge): en móvil sin flechas en testimonios; se desliza con el dedo */
     @media (max-width: 640px) { .proof .nav { display: none; } }
+    /* ══ 3 pilares, garantía y 14 preguntas sobre el diseño publicado (Jorge, 29 dic. 2026) ══ */
+    .tower--3, .js .tower--3 { display: grid; grid-template-columns: repeat(3, 1fr); align-items: stretch; gap: 14px; }
+    .tower--3 .blk, .tower--3 .blk:nth-child(n) { width: auto; min-height: 0; margin: 0; justify-content: flex-start; border-radius: 18px; padding: 22px 24px 26px; }
+    .tower--3 .blk:nth-child(3) { background: var(--gold-light); }
+    .tower--3 .blk__n { margin: 0; }
+    .blk__k { display: block; margin-top: 14px; font-size: 13.5px; font-weight: 500; color: var(--gold); }
+    .tower .blk .blk__k + h3 { margin-top: 2px; }
+    .tower__disc { max-width: 700px; margin: 16px auto 0; text-align: center; font-size: 13px; line-height: 1.5; color: rgba(248,245,239,0.72); }
+    .guar { max-width: 860px; margin: 44px auto 0; padding: 32px 36px 28px; border-radius: 20px; background: rgba(248,245,239,0.96); text-align: left; }
+    .guar__k { font-size: 13.5px; font-weight: 500; color: var(--gold); }
+    .guar h3 { margin-top: 6px; font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 1.14; letter-spacing: -0.015em; color: var(--olive-dark); text-wrap: balance; }
+    .guar ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .guar li { position: relative; padding-left: 20px; font-size: 15px; line-height: 1.55; color: var(--text); }
+    .guar li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+    .guar details { margin-top: 20px; border-top: 1px solid var(--gray-line); padding-top: 6px; }
+    .guar summary { cursor: pointer; padding: 10px 0; font-size: 14.5px; font-weight: 600; color: var(--olive); }
+    .guar summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+    .guar details p { margin-top: 10px; font-size: 13.5px; line-height: 1.6; color: var(--text); }
+    .guar__plan { margin-top: 18px; font-size: 14px; font-weight: 600; color: var(--gold); }
+    .reel__nota { font-size: 12.5px; line-height: 1.45; color: rgba(248,245,239,0.75); }
+    @media (max-width: 640px) {
+      .tower--3, .js .tower--3 { grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 10px; }
+      .tower--3 .blk, .tower--3 .blk:nth-child(n) { width: 100%; padding: 16px 18px 18px; }
+      .blk__k { margin-top: 8px; }
+      .guar { margin-top: 28px; padding: 24px 20px 18px; border-radius: 18px; }
+      .guar h3 { font-size: 22px; }
+      .faq__nav { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -869,7 +897,7 @@
       <div class="container">
         <div class="frame is-cover">
           <div class="video">
-            <video controls playsinline preload="metadata" poster="vsl-poster.jpg?v=3" title="Vídeo: ordena tu dinero en 4 bloques"><source src="vsl.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video>
+            <video controls playsinline preload="metadata" poster="vsl-poster.jpg?v=3" title="Vídeo: te explico el método que uso con mis clientes"><source src="vsl.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video>
             <!-- Portada con play: al pulsar se quita y empieza el vídeo (sin pedir datos antes) -->
             <button class="vsl-go" id="vsl-go" type="button" aria-label="Ver el vídeo"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><small>Mira el vídeo completo · 14 min</small></button>
             <!-- Formulario encima del vídeo: sale cuando el vídeo lleva 60 s reproducidos de verdad; el vídeo se corta y sigue al enviar o al pulsar «Seguir viendo sin dejar mis datos» (Jorge, 14 dic. 2026).
@@ -1031,9 +1059,9 @@
               </div>
             </article>
             <article class="card">
-              <button class="ph-img ph-img--res ph-img--meet has-img" type="button" aria-label="Ver la reunión en grande" data-full="construyendo/rentas.jpg?v=3"><img src="construyendo/rentas.jpg?v=3" alt="Reunión por videollamada con Sarai, valorando opciones de inversión alternativa para el bloque 4" decoding="async"></button>
+              <button class="ph-img ph-img--res ph-img--meet has-img" type="button" aria-label="Ver la reunión en grande" data-full="construyendo/rentas.jpg?v=3"><img src="construyendo/rentas.jpg?v=3" alt="Reunión por videollamada con Sarai, construyendo su pilar de Independencia" decoding="async"></button>
               <div class="card__body">
-                <p class="card__build">Valorando opciones de inversión alternativa para el bloque 4.</p>
+                <p class="card__build">Construyendo su pilar de Independencia.</p>
                 <div class="who"><div><b>Sarai</b><span>Construir sus rentas</span></div></div>
               </div>
             </article>
@@ -1073,22 +1101,58 @@
       </div>
       <div class="carousel">
         <div class="faq__nav"><div class="nav"><button class="prev" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><button class="next" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div></div>
-        <!-- En cada .reel__v: pega el vídeo (iframe o <video>) y borra el bloque "reel__ph" -->
         <div class="track track--reels">
           <article class="reel">
-            <div class="reel__v"><video controls playsinline preload="none" poster="objeciones/objecion-1.jpg?v=2"><source src="objeciones/objecion-1.mp4" type="video/mp4"></video><div class="reel__q"><h3>¿De qué cobras? ¿Me vas a vender algo?</h3></div><span class="reel__t">39 s</span></div>
+            <div class="reel__v"><video controls playsinline preload="none" poster="objeciones/0073.webp"><source src="objeciones/0073.mp4" type="video/mp4"></video><div class="reel__q"><h3>Cobro bien, pero no avanzo. ¿Qué estoy haciendo mal?</h3></div></div>
+            <p class="reel__nota">Contenido educativo. No es una recomendación de inversión.</p>
           </article>
           <article class="reel">
-            <div class="reel__v"><video controls playsinline preload="none" poster="objeciones/objecion-2.jpg?v=2"><source src="objeciones/objecion-2.mp4" type="video/mp4"></video><div class="reel__q"><h3>¿Merece la pena pagar por esto?</h3></div><span class="reel__t">50 s</span></div>
+            <div class="reel__v"><video controls playsinline preload="none" poster="objeciones/0074.webp"><source src="objeciones/0074.mp4" type="video/mp4"></video><div class="reel__q"><h3>Tengo 12.000 € ahorrados y no sé qué hacer con ellos.</h3></div></div>
+            <p class="reel__nota">Contenido educativo. No es una recomendación de inversión. Las cifras del vídeo son un ejemplo inventado.</p>
           </article>
           <article class="reel">
-            <div class="reel__v"><video controls playsinline preload="none" poster="objeciones/objecion-3.jpg?v=3"><source src="objeciones/objecion-3.mp4" type="video/mp4"></video><div class="reel__q"><h3>¿No lo puedo aprender gratis o usar un roboadvisor?</h3></div><span class="reel__t">57 s</span></div>
+            <div class="reel__v"><video controls playsinline preload="none" poster="objeciones/0075.webp"><source src="objeciones/0075.mp4" type="video/mp4"></video><div class="reel__q"><h3>Ya perdí dinero siguiendo consejos de otros. ¿Por qué iba a fiarme de ti?</h3></div></div>
+            <p class="reel__nota">Contenido educativo. No es una recomendación de inversión.</p>
           </article>
           <article class="reel">
-            <div class="reel__v"><video controls playsinline preload="none" poster="objeciones/objecion-5.jpg?v=2"><source src="objeciones/objecion-5.mp4" type="video/mp4"></video><div class="reel__q"><h3>¿No es mejor esperar a ganar más?</h3></div><span class="reel__t">48 s</span></div>
+            <div class="reel__v"><video controls playsinline preload="none" poster="objeciones/0062.webp"><source src="objeciones/0062.mp4" type="video/mp4"></video><div class="reel__q"><h3>¿De qué cobras? ¿Me vas a vender algo?</h3></div></div>
           </article>
           <article class="reel">
-            <div class="reel__v"><video controls playsinline preload="none" poster="objeciones/objecion-6.jpg?v=2"><source src="objeciones/objecion-6.mp4" type="video/mp4"></video><div class="reel__q"><h3>¿Cuál es mi forma de trabajar y qué no hago?</h3></div><span class="reel__t">52 s</span></div>
+            <div class="reel__v"><video controls playsinline preload="none" poster="objeciones/0063.webp"><source src="objeciones/0063.mp4" type="video/mp4"></video><div class="reel__q"><h3>¿Merece la pena pagar por esto?</h3></div></div>
+          </article>
+          <article class="reel">
+            <div class="reel__v"><video controls playsinline preload="none" poster="objeciones/0065.webp"><source src="objeciones/0065.mp4" type="video/mp4"></video><div class="reel__q"><h3>¿No lo puedo aprender gratis o usar un roboadvisor?</h3></div></div>
+          </article>
+          <article class="reel">
+            <div class="reel__v"><video controls playsinline preload="none" poster="objeciones/0066.webp"><source src="objeciones/0066.mp4" type="video/mp4"></video><div class="reel__q"><h3>¿No es mejor esperar a ganar más?</h3></div></div>
+            <p class="reel__nota">Ejemplo con un 8 % anual supuesto, no garantizado</p>
+          </article>
+          <article class="reel">
+            <div class="reel__v"><video controls playsinline preload="none" poster="objeciones/0067.webp"><source src="objeciones/0067.mp4" type="video/mp4"></video><div class="reel__q"><h3>¿Cuál es mi forma de trabajar y qué no hago?</h3></div></div>
+          </article>
+          <article class="reel">
+            <div class="reel__v"><video controls playsinline preload="none" poster="objeciones/0068.webp"><source src="objeciones/0068.mp4" type="video/mp4"></video><div class="reel__q"><h3>Me interesa, pero me lo tengo que pensar.</h3></div></div>
+            <p class="reel__nota">Contenido educativo. No es una recomendación de inversión.</p>
+          </article>
+          <article class="reel">
+            <div class="reel__v"><video controls playsinline preload="none" poster="objeciones/0069.webp"><source src="objeciones/0069.mp4" type="video/mp4"></video><div class="reel__q"><h3>¿Cómo sé si un asesor trabaja para mí o para su producto?</h3></div></div>
+            <p class="reel__nota">Contenido educativo. No es una recomendación de inversión.</p>
+          </article>
+          <article class="reel">
+            <div class="reel__v"><video controls playsinline preload="none" poster="objeciones/0070.webp"><source src="objeciones/0070.mp4" type="video/mp4"></video><div class="reel__q"><h3>Ya tengo a mi gestor del banco. ¿Para qué te necesito?</h3></div></div>
+            <p class="reel__nota">Contenido educativo. No es una recomendación de inversión.</p>
+          </article>
+          <article class="reel">
+            <div class="reel__v"><video controls playsinline preload="none" poster="objeciones/0076.webp"><source src="objeciones/0076.mp4" type="video/mp4"></video><div class="reel__q"><h3>Ya tenemos nuestro sistema en pareja, y uno gana más que el otro. ¿Nos hace falta un plan?</h3></div></div>
+            <p class="reel__nota">Contenido educativo. No es una recomendación de inversión.</p>
+          </article>
+          <article class="reel">
+            <div class="reel__v"><video controls playsinline preload="none" poster="objeciones/0078.webp"><source src="objeciones/0078.mp4" type="video/mp4"></video><div class="reel__q"><h3>Mi caso es un poco especial. ¿Esto me sirve a mí?</h3></div></div>
+            <p class="reel__nota">Contenido educativo. No es una recomendación de inversión.</p>
+          </article>
+          <article class="reel">
+            <div class="reel__v"><video controls playsinline preload="none" poster="objeciones/0079.webp"><source src="objeciones/0079.mp4" type="video/mp4"></video><div class="reel__q"><h3>¿Cómo sé que tu método es el mejor? Yo lo haría de otra forma.</h3></div></div>
+            <p class="reel__nota">Contenido educativo. No es una recomendación de inversión.</p>
           </article>
         </div>
         <div class="bar"><span></span></div>
@@ -1101,22 +1165,53 @@
   <section class="method">
     <div class="container">
       <div class="head">
-        <h2 class="h2">El método de los <em>4 bloques</em></h2>
-        <p class="lead">El orden importa. Saltarse un bloque es la causa por la que la gente acaba no logrando sus objetivos.</p>
+        <h2 class="h2">El método de los <em>3 pilares</em></h2>
+        <p class="lead">Tu salud financiera se construye como una casa: primero los cimientos, luego la estructura y al final el tejado. Mucha gente empieza por invertir y deja la seguridad para el final. El orden importa.</p>
       </div>
-      <ol class="tower">
-        <li class="blk"><div class="blk__n"><span>01</span></div><h3>Seguridad</h3><p>Colchón de emergencia y deudas bajo control.</p></li>
-        <li class="blk"><div class="blk__n"><span>02</span></div><h3>Jubilación</h3><p>Los números de lo que vas a necesitar, hechos hoy.</p></li>
-        <li class="blk"><div class="blk__n"><span>03</span></div><h3>Crecimiento</h3><p>Hacer crecer tu patrimonio a largo plazo, con un plan.</p></li>
-        <li class="blk"><div class="blk__n"><span>04</span></div><h3>Rentas</h3><p>Cuando lo anterior está, ingresos que no dependen de tu sueldo.</p></li>
+      <ol class="tower tower--3">
+        <li class="blk"><div class="blk__n"><span>01</span></div><span class="blk__k">Los cimientos</span><h3>Seguridad</h3><p>Colchón de emergencia, deudas caras pagadas y el dinero de tus objetivos, separado.</p></li>
+        <li class="blk"><div class="blk__n"><span>02</span></div><span class="blk__k">La estructura</span><h3>Crecimiento patrimonial</h3><p>Saber en qué inviertes, con estructura y bien repartido.</p></li>
+        <li class="blk"><div class="blk__n"><span>03</span></div><span class="blk__k">El tejado</span><h3>Independencia</h3><p>Con lo que te sobra, un plan para tener ingresos que no dependan de tu nómina.</p></li>
       </ol>
+      <p class="tower__disc">Ninguna inversión garantiza ingresos ni rentabilidad, y puedes perder dinero. Contenido educativo, no una recomendación de inversión.</p>
+
+      <!-- Garantía: el texto se copia tal cual de Legal/borradores/clausula-garantia.md, apartados 2.1 y 4 (22 dic. 2026). No se redacta aquí. -->
+      <div class="guar" id="garantia">
+        <span class="guar__k">Garantía</span>
+        <h3>Si al final de la 2.ª sesión no te convence tu plan, te devuelvo el dinero</h3>
+        <ul>
+          <li>Me lo dices por escrito (vale un correo o un WhatsApp) en los 7 días siguientes a esa sesión o, si tu plan por escrito te llega después, a cuando lo recibas.</li>
+          <li>Te devuelvo en 14 días todo lo que pagaste por el servicio inicial y te quedas con tu plan.</li>
+          <li>Vale una sola vez por cliente.</li>
+          <li>En pareja basta con que la pida uno, el acompañamiento termina para los dos y no se puede pedir si alguno de los dos ya la usó antes.</li>
+          <li>No cubre la renovación del 2.º año.</li>
+          <li>Además, si contratas a distancia, tienes 14 días desde que firmas para desistir, como marca la ley.</li>
+        </ul>
+        <details>
+          <summary>Leer la cláusula del contrato</summary>
+          <h4 class="guar__plan">Plan individual</h4>
+          <p><b>Garantía de satisfacción con el Plan.</b></p>
+          <p>Si al finalizar la segunda sesión, en la que el PRESTADOR presenta al CLIENTE su Plan de Planificación Financiera y Patrimonial, al CLIENTE no le convence su Plan, podrá solicitar la devolución íntegra de los honorarios abonados por el servicio inicial, sin necesidad de indicar el motivo.</p>
+          <p>La solicitud deberá hacerse por escrito o por cualquier otro medio que deje constancia, como un correo electrónico a la dirección del PRESTADOR que figura en este contrato o un mensaje de WhatsApp al número desde el que el PRESTADOR atiende al CLIENTE, dentro de los siete (7) días naturales siguientes a la celebración de la segunda sesión o, si el Plan por escrito se entrega después, a la fecha en que el CLIENTE lo reciba. Pasado ese plazo sin solicitud, la garantía se extinguirá.</p>
+          <p>El PRESTADOR devolverá el importe en un plazo máximo de catorce (14) días naturales desde la recepción de la solicitud, por el mismo medio de pago empleado, salvo que el CLIENTE indique otro sin coste para él. Con la devolución, el contrato quedará resuelto y terminará el servicio de acompañamiento. El CLIENTE conservará el Plan y los materiales ya entregados.</p>
+          <p>Esta garantía se aplica únicamente al servicio inicial y no a la suscripción de seguimiento posterior al primer año. Se refiere a la satisfacción del CLIENTE con su Plan y no garantiza resultados económicos ni la rentabilidad de ninguna inversión. Podrá ejercerse una sola vez por cliente.</p>
+          <p>Esta garantía se suma al derecho de desistimiento previsto en la cláusula novena y no lo limita. Si se ejercieran la garantía y el desistimiento, el CLIENTE no recibirá en total más de lo abonado.</p>
+          <h4 class="guar__plan">Plan en pareja</h4>
+          <p><b>Garantía de satisfacción con el Plan.</b></p>
+          <p>Si al finalizar la segunda sesión, en la que el PRESTADOR presenta a los CLIENTES su Plan de Planificación Financiera y Patrimonial conjunto, a cualquiera de los CLIENTES no le convence el Plan, cualquiera de ellos podrá solicitar la devolución íntegra de los honorarios abonados por el servicio inicial, sin necesidad de indicar el motivo.</p>
+          <p>La solicitud deberá hacerse por escrito o por cualquier otro medio que deje constancia, como un correo electrónico a la dirección del PRESTADOR que figura en este contrato o un mensaje de WhatsApp al número desde el que el PRESTADOR atiende a los CLIENTES, dentro de los siete (7) días naturales siguientes a la celebración de la segunda sesión o, si el Plan por escrito se entrega después, a la fecha en que los CLIENTES lo reciban. Pasado ese plazo sin solicitud, la garantía se extinguirá.</p>
+          <p>El PRESTADOR devolverá el importe en un plazo máximo de catorce (14) días naturales desde la recepción de la solicitud, por el mismo medio de pago empleado, salvo que quien efectuó el pago indique otro sin coste para él. La devolución se hará a quien o quienes efectuaron el pago, en la proporción en que lo hicieron. Con ella, el contrato quedará resuelto respecto de ambos CLIENTES y terminará el servicio de acompañamiento. Los CLIENTES conservarán el Plan y los materiales ya entregados.</p>
+          <p>Esta garantía se aplica únicamente al servicio inicial y no a la suscripción de seguimiento posterior al primer año. Se refiere a la satisfacción de los CLIENTES con su Plan y no garantiza resultados económicos ni la rentabilidad de ninguna inversión. Podrá ejercerse una sola vez por cliente y siempre que ninguno de los CLIENTES la haya ejercido antes.</p>
+          <p>Esta garantía se suma al derecho de desistimiento previsto en la cláusula novena y no lo limita. Si se ejercieran la garantía y el desistimiento, los CLIENTES no recibirán en total más de lo abonado.</p>
+        </details>
+      </div>
     </div>
   </section>
 
   <!-- 7 · CIERRE -->
   <section class="close">
     <div class="container">
-      <h2 class="h2">Descubre en qué bloque estás y <em>qué te toca hacer primero</em></h2>
+      <h2 class="h2">Mira en qué pilar estás y <em>qué te toca primero</em></h2>
       <a href="#reservar" class="btn btn--gold">Reservar mi llamada de diagnóstico</a>
     </div>
   </section>
